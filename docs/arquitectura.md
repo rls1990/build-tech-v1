@@ -23,7 +23,7 @@ El código identifica al promotor para seleccionar datos públicos; no es autent
 
 ## Idiomas y contenido
 
-Los datos actuales incluyen `es`, `en`, `pt` y `nl`. Separar textos comunes, contenido de páginas y datos de promotores; tipar los idiomas admitidos y comprobar que las claves requeridas existan en todos ellos. Revisar traducciones humanas: algunos textos heredados presentan errores o mezclas de idiomas. Los enlaces, metadatos y atributos `lang` deben reflejar el idioma activo.
+Los idiomas iniciales serán español (`es`) e inglés (`en`). Los datos heredados también incluyen portugués (`pt`) y neerlandés (`nl`), que se conservan para una posible ampliación y no se generarán como idiomas activos hasta que se decida incorporarlos. El idioma principal queda pendiente de confirmar. Separar textos comunes, contenido de páginas y datos de promotores; tipar los idiomas admitidos y comprobar que las claves requeridas existan en todos ellos. Revisar traducciones humanas: algunos textos heredados presentan errores o mezclas de idiomas. Los enlaces, metadatos y atributos `lang` deben reflejar el idioma activo.
 
 Los archivos TypeScript existentes son suficientes como punto de partida; evaluar colecciones de contenido solo si facilitan la edición y validación. Evitar instalar dependencias hasta decidir su necesidad.
 

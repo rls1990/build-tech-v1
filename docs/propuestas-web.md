@@ -69,7 +69,7 @@ Para la primera versión se han elegido **páginas independientes** de Inicio, S
 1. Compartir referencias visuales si existen y concretar los detalles premium que acompañarán la dirección elegida.
 2. Confirmar nombre comercial, logotipo y público prioritario.
 3. Confirmar servicios, proceso de trabajo y proyectos que pueden mostrarse.
-4. Revisar canales de contacto y traducciones en español, inglés, portugués y neerlandés.
+4. Revisar canales de contacto y traducciones en español e inglés; portugués y neerlandés quedan para una posible ampliación.
 5. Acordar la ruta inicial, el tratamiento de códigos desconocidos y la estrategia SEO de las variantes por promotor.
 
 Tras elegir la dirección, preparar una propuesta visual de inicio para móvil y escritorio, definir colores y tipografía, y después implementar el diseño. La calculadora está prevista; su funcionamiento y sus precios se definirán según [su planificación](calculadora.md).

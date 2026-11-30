@@ -40,7 +40,7 @@ Se ha elegido organizar estas áreas en páginas independientes. La calculadora 
 
 ## Alcance inicial
 
-- Contenido en español, inglés, portugués y neerlandés, idiomas presentes en los datos heredados, sujeto a revisión.
+- Contenido inicial en español e inglés, sujeto a revisión. Portugués y neerlandés quedan como posibles ampliaciones.
 - Una URL compartible por idioma y promotor.
 - Contacto mediante enlaces apropiados a los canales disponibles; no se presupone un servidor ni un formulario funcional.
 - Diseño adaptable, accesible, rápido y orientado a conversión.
