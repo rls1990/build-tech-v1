@@ -3,7 +3,7 @@
 ## Fases
 
 1. **Definición**: resolver las decisiones abiertas, revisar contenido y canales, y acordar el alcance de la primera versión.
-2. **Diseño**: referencias y dirección visual; propuesta para inicio en móvil y escritorio; aprobación del sistema visual y estructura.
+2. **Diseño**: desarrollar la dirección elegida de estudio digital cercano con detalles premium; preparar inicio en móvil y escritorio y definir el sistema visual y la estructura.
 3. **Base técnica**: tipos, idiomas, validación de promotores, selección e integración de iconos Lucide y generador centralizado de enlaces; rutas estáticas para combinaciones válidas.
 4. **Contenido y páginas**: adaptar datos heredados a Astro, construir componentes y páginas, revisar traducciones e integrar recursos seleccionados.
 5. **Calidad**: comprobar compilación, enlaces, contexto de idioma y promotor, contacto, accesibilidad, respuesta móvil y SEO.
@@ -24,7 +24,7 @@
 - ¿Se mantienen los cuatro idiomas y cuál es el principal?
 - ¿Páginas independientes o una página con secciones? ¿Se traducen los segmentos de ruta?
 - ¿Qué ocurre en la raíz y cómo se asignan y administran los códigos?
-- ¿Qué identidad, referencias visuales, servicios y proyectos se quieren mostrar?
+- ¿Qué identidad concreta, referencias visuales, servicios y proyectos se quieren mostrar dentro de la dirección elegida?
 - ¿Qué canales de contacto se autorizan y quién revisa sus datos y traducciones?
 - ¿Se necesita calculadora, formulario externo o medición de conversiones? En su caso, definir funcionamiento y costes.
 - ¿Qué dominio y alojamiento se usarán, y qué política SEO se aplicará a las variantes por promotor?

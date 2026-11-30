@@ -4,6 +4,10 @@
 
 Crear una web estática en Astro que presente servicios de programación y desarrollo de aplicaciones web y facilite que un cliente potencial contacte con la persona que compartió el enlace.
 
+## Posicionamiento
+
+La dirección elegida es la de un estudio digital cercano: una empresa profesional que acompaña al cliente, con una estética clara y detalles visuales premium. Los servicios se comunicarán mediante los problemas que resuelven y se destacarán proyectos reales.
+
 ## Público y recorrido
 
 La web se dirige a personas y negocios que necesitan crear o mejorar una solución web. El recorrido principal propuesto es: comprender la oferta, conocer servicios y proyectos, y contactar al promotor asociado al enlace. La navegación debe conservar tanto el idioma como el código del promotor.

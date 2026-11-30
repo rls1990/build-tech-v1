@@ -1,8 +1,12 @@
 # Diseño y contenido
 
-## Dirección propuesta
+Consulta [las tres propuestas de dirección](propuestas-web.md) antes de definir el diseño definitivo.
 
-Crear una identidad visual contemporánea, profesional y cercana, centrada en explicar beneficios concretos y facilitar el contacto. El diseño anterior no gustó; las imágenes y textos heredados son material de referencia, no una obligación visual. Antes de construir, acordar referencias, personalidad de marca, paleta, tipografía y tono. Preparar primero una propuesta visual para inicio en escritorio y móvil y extender su sistema al resto del sitio.
+## Dirección elegida: estudio digital cercano
+
+La web presentará a la empresa como un equipo profesional que escucha y acompaña al cliente desde la idea hasta la puesta en marcha. El diseño combinará una base clara y cálida, tipografía moderna y un acento azul o verde azulado, con detalles visuales sobrios inspirados en la propuesta premium. Los colores y fuentes concretos se definirán en la propuesta visual.
+
+Los proyectos reales tendrán protagonismo y los servicios se explicarán a partir de los problemas que resuelven. El recorrido principal será: conocer la empresa, explorar servicios y proyectos, y contactar al promotor que compartió el enlace. Las imágenes y textos heredados son material de referencia, no una obligación visual. Preparar primero una propuesta para inicio en escritorio y móvil y extender su sistema al resto del sitio.
 
 ## Principios
 
