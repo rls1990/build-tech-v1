@@ -1,0 +1,57 @@
+# Arquitectura y datos
+
+## Rutas propuestas
+
+Usar la forma `/{idioma}/{codigo}/` y conservar ambos segmentos en todos los enlaces internos. Ejemplo ficticio:
+
+- `/es/DEMO1234/`: inicio.
+- `/es/DEMO1234/services/`: servicios.
+- `/es/DEMO1234/projects/`: proyectos.
+- `/es/DEMO1234/contact/`: contacto.
+
+Al cambiar de idioma se conserva el código y la página equivalente. Los identificadores de las páginas pueden permanecer iguales entre idiomas para simplificar las rutas; está pendiente decidir si se traducirán. Centralizar la construcción de enlaces para evitar perder el contexto.
+
+En una compilación estática, `getStaticPaths()` debe enumerar las combinaciones válidas de idiomas y códigos para cada ruta dinámica. Añadir, editar o retirar un promotor requiere una nueva compilación y despliegue. La cantidad de páginas crece con idiomas × promotores × páginas. Un código desconocido o idioma no soportado conduce a la página 404 del alojamiento; verificar su configuración en el despliegue. No puede resolverse un código arbitrario nuevo en tiempo de solicitud sin incorporar ejecución dinámica o lógica adicional en el cliente.
+
+**Pendiente:** comportamiento de `/` y URLs incompletas, idioma y promotor predeterminados, política de mayúsculas de códigos, barras finales y dominio de producción. No asignar silenciosamente un promotor por defecto sin acordarlo.
+
+## Modelo de promotor
+
+`src/data/users-code.ts` contiene una lista con `username`, `email`, `code`, `phone`, `facebook`, `watsapp` y `key` opcionales según el caso. Propuesta: definir un tipo explícito con código único, nombre visible y canales opcionales; corregir el nombre `watsapp` mediante una migración coordinada de sus referencias. Validar códigos duplicados, canales vacíos y enlaces antes de generar páginas. Mostrar solo canales válidos y disponibles y utilizar enlaces adecuados (`mailto:`, `tel:` y URL de mensajería/red social). Revisar el formato de WhatsApp existente.
+
+El código identifica al promotor para seleccionar datos públicos; no es autenticación ni secreto. Los datos incorporados al HTML o al contenido distribuido pueden ser públicos. Revisar el campo `key` y eliminarlo de la salida pública; si representa una credencial, debe tratarse como expuesta y sustituirse. Confirmar consentimiento y exactitud de los datos de contacto antes de publicar. No copiar datos personales en esta documentación.
+
+## Idiomas y contenido
+
+Los datos actuales incluyen `es`, `en`, `pt` y `nl`. Separar textos comunes, contenido de páginas y datos de promotores; tipar los idiomas admitidos y comprobar que las claves requeridas existan en todos ellos. Revisar traducciones humanas: algunos textos heredados presentan errores o mezclas de idiomas. Los enlaces, metadatos y atributos `lang` deben reflejar el idioma activo.
+
+Los archivos TypeScript existentes son suficientes como punto de partida; evaluar colecciones de contenido solo si facilitan la edición y validación. Evitar instalar dependencias hasta decidir su necesidad.
+
+## Inventario y adaptación
+
+- `home.ts`, `services.ts`, `navbar-items.ts`: importan `react-icons`, dependencia ausente del `package.json`. Se propone migrar a Lucide durante la implementación, como se detalla abajo.
+- `projects.ts`: usa `next/image` y alias de imágenes de Next.js; migrar a rutas públicas o imágenes compatibles con Astro. Revisar enlaces y datos reales de proyectos.
+- `contacts.ts` y `calculator.ts`: contienen textos de cabecera por idioma; la calculadora no tiene aquí reglas de cálculo.
+- `users-code.ts`: datos de promotores y canales; validar campos y privacidad antes de utilizarlos.
+- `public/`: imágenes de inicio, servicios, proyectos, contacto, calculadora y marca. Su presencia no implica que deban conservarse en el nuevo diseño.
+- El proyecto tiene Astro, React y Tailwind configurados. Preferir componentes Astro y añadir interactividad de React cuando sea necesaria.
+
+## SEO y despliegue
+
+Definir títulos y descripciones por página e idioma, URLs canónicas, `hreflang`, mapa del sitio y política de indexación de URLs repetidas por promotor. La elección de canónica debe preservar las necesidades de atribución y evitar duplicación innecesaria; decidirla junto con la estrategia comercial. Comprobar que el alojamiento sirva las rutas generadas, la página 404 y los recursos correctamente. El dominio, la configuración `site` y cualquier ruta base están pendientes.
+
+## Referencias
+
+- [Rutas de Astro](https://docs.astro.build/en/guides/routing/)
+- [Internacionalización en Astro](https://docs.astro.build/en/guides/internationalization/)
+- [Colecciones de contenido](https://docs.astro.build/en/guides/content-collections/)
+
+## Iconos: decisión propuesta
+
+Usar **Lucide** para los iconos generales, por su estilo coherente y sus importaciones individuales. El proyecto ya tiene instalado `lucide-react` para componentes React; admite TypeScript y clases de Tailwind. Para componentes Astro estáticos, evaluar `@lucide/astro` en su lugar o adicionalmente según dónde se rendericen los iconos. React ya está integrado, pero no es necesario hidratar componentes solo para mostrar iconos estáticos.
+
+Lucide permite eliminar del paquete los iconos no utilizados mediante *tree shaking*. Esto no demuestra que el sitio final vaya a pesar menos que con `react-icons`: depende de los iconos, las importaciones y de si se envía JavaScript al navegador. Medir la compilación si el peso es un criterio decisivo.
+
+La migración requiere sustituir las importaciones, `IconType` y las referencias de los tres archivos por componentes y tipos compatibles; la instalación de Lucide no resuelve por sí sola las importaciones existentes. Elegir equivalentes visuales durante el diseño. El logotipo de Strapi (`SiStrapi`) requiere revisar una fuente apropiada de iconos de marcas o un SVG autorizado, pues no debe asumirse que exista un equivalente de marca en Lucide. Usar texto accesible en controles y marcar como decorativos los iconos redundantes.
+
+Fuentes: [Lucide para React](https://github.com/lucide-icons/lucide/blob/main/docs/guide/react/index.md), [tamaños y Tailwind](https://lucide.dev/guide/react/basics/sizing), [paquetes de Lucide](https://lucide.dev/packages).
