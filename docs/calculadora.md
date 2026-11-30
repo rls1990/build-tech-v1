@@ -8,14 +8,35 @@ Crear una página interactiva que permita al visitante describir de forma sencil
 
 `src/data/calculator.ts` contiene únicamente textos de cabecera en cuatro idiomas y una referencia a una imagen. No contiene opciones, precios, moneda, fórmula ni lógica de cálculo. Su exportación se llama `calcularor_data` y contiene traducciones que necesitan revisión; se adaptará cuando se construya la funcionalidad. En `navbar-items.ts` hay una entrada de calculadora comentada, no una página implementada.
 
-## Experiencia propuesta
+## Tipos de proyecto
 
-1. Elegir un tipo de proyecto: landing page, sitio web, catálogo, tienda en línea o aplicación de gestión. Las opciones definitivas se confirmarán según la oferta.
-2. Indicar las características pertinentes para ese tipo de proyecto, como cantidad de páginas, idiomas, gestión de contenidos o funcionalidades adicionales. Evitar presentar opciones incompatibles.
-3. Mostrar un desglose y una estimación orientativa con moneda y alcance claros; separar costes iniciales y recurrentes cuando se hayan definido.
-4. Ofrecer contacto con el promotor correspondiente. Si se acuerda incluir un resumen de la selección en el mensaje, construirlo con codificación apropiada y permitir que el visitante lo revise antes de enviarlo.
+- **Landing page:** página enfocada en presentar y promocionar una oferta concreta.
+- **Web corporativa:** sitio que presenta la empresa, sus servicios y formas de contacto.
+- **Catálogo digital:** presentación de productos o servicios para consulta.
+- **Comercio electrónico:** tienda para vender productos o servicios en línea.
+- **Aplicación web a medida:** herramienta adaptada a procesos específicos, como gestión interna o económica, tareas del personal y plataformas privadas para clientes. Su alcance se definirá con cada cliente.
 
-Para aplicaciones de gestión u otros proyectos cuyo alcance no pueda estimarse con opciones simples, ofrecer una consulta personalizada en lugar de inventar un precio. La estimación no es un presupuesto final; especificar qué incluye y qué no incluye una vez definidas las reglas.
+Estos tipos describen proyectos para clientes; la web de Lab BuildTech sigue siendo estática. Para aplicaciones a medida se propone solicitar una consulta personalizada, ya que la complejidad puede variar considerablemente.
+
+## Experiencia inicial: cuatro pasos
+
+### 1. Tipo de proyecto
+
+El visitante elige entre landing page, web corporativa, catálogo digital, tienda en línea y aplicación web a medida. Para una aplicación a medida, se ofrece una consulta personalizada por la variabilidad de su alcance.
+
+### 2. Contenido y diseño
+
+Según el tipo de proyecto, preguntar por la cantidad aproximada de páginas o secciones, la adaptación de una plantilla o diseño personalizado, y la gestión de textos, imágenes o productos. Para la **internacionalización del proyecto del cliente**, preguntar si necesita uno o varios idiomas, cuántos y si aportará las traducciones o necesita contratarlas. Esto es independiente del idioma de la web de Lab BuildTech.
+
+### 3. Funcionalidades y servicios
+
+Mostrar opciones pertinentes: formulario de contacto, reservas y citas, área privada y, para tiendas, pagos en línea, envíos y cantidad aproximada de productos. Presentar alojamiento y soporte por separado del desarrollo. Las opciones, compatibilidades y costes concretos aún deben definirse.
+
+### 4. Resultado y contacto
+
+Mostrar un resumen de selecciones y una estimación orientativa en USD, separando desarrollo inicial de posibles costes recurrentes. Aclarar que el presupuesto final depende de la revisión del proyecto y especificar qué incluye y qué no cuando las reglas estén definidas. Para proyectos que no puedan estimarse con opciones simples, ofrecer consulta personalizada en lugar de inventar un precio.
+
+El contacto debe dirigirse al promotor asociado a la URL. Si se incluye el resumen en un mensaje, codificarlo correctamente y permitir que el visitante lo revise antes de enviarlo.
 
 ## Implementación propuesta
 
@@ -24,9 +45,13 @@ Para aplicaciones de gestión u otros proyectos cuyo alcance no pueda estimarse 
 - Separar textos traducibles, configuración de opciones y reglas de cálculo; validar opciones y datos, y probar combinaciones y exclusiones relevantes. Evitar depender de un servicio de pago o servidor para realizar la estimación.
 - Diseñar para teclado y móvil, con etiquetas claras y resultados anunciados de forma accesible. Mantener una vía de contacto disponible si JavaScript está desactivado.
 
+## Moneda
+
+Las estimaciones se mostrarán en **dólares estadounidenses (USD)**. Los mercados, impuestos y posibles conversiones quedan pendientes de definir.
+
 ## Pendiente de definir
 
-- Moneda, mercados, impuestos y política de cambio de divisa si corresponde.
+- Mercados, impuestos y política de cambio de divisa si corresponde.
 - Tipos de proyecto, opciones, incompatibilidades, precios base, incrementos y reglas de cálculo.
 - Si se mostrará un importe o rango y cómo se expresará la incertidumbre.
 - Qué servicios de alojamiento, mantenimiento y terceros son recurrentes, cuáles se incluyen y cuáles requieren consulta.

@@ -20,7 +20,7 @@ El recorrido principal propuesto es: comprender la oferta, conocer servicios y p
 
 ## Oferta y acompañamiento
 
-Lab BuildTech contempla sitios web y landing pages, tiendas y catálogos digitales, y aplicaciones a medida para la gestión interna o económica. También ofrece alojamiento de los proyectos y soporte. La presentación comercial hablará de alojamiento sin mencionar un proveedor concreto. La propuesta para cada cliente distinguirá:
+Lab BuildTech contempla landing pages, webs corporativas, catálogos digitales, comercio electrónico y aplicaciones web a medida para la gestión interna o económica, las tareas del personal y plataformas para clientes. Las reservas y citas se contemplan como funcionalidad adicional. También ofrece alojamiento de los proyectos y soporte. La presentación comercial hablará de alojamiento sin mencionar un proveedor concreto. La propuesta para cada cliente distinguirá:
 
 - **Desarrollo inicial:** construcción y puesta en marcha según el alcance acordado.
 - **Alojamiento y servicios:** coste recurrente cuando se necesiten servicios de pago; el coste de una web estática dependerá del alojamiento y sus condiciones.

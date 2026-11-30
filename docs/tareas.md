@@ -18,7 +18,10 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Decidir cómo presentar diseño, SEO y gestión de contenidos.
 - [ ] Confirmar proyectos, canales de contacto y permisos para publicarlos.
 - [x] Incorporar una calculadora orientativa al alcance previsto.
-- [ ] Definir moneda, opciones, precios, reglas y límites de la calculadora.
+- [x] Elegir dólares estadounidenses (USD) como moneda de la calculadora.
+- [x] Definir los tipos de proyecto de la calculadora.
+- [x] Acordar la estructura inicial de cuatro pasos y las opciones propuestas, incluida la internacionalización.
+- [ ] Definir mercados, opciones, precios, reglas y límites de la calculadora.
 - [ ] Decidir si se necesita formulario externo o analítica.
 
 ## 2. Diseño y contenido
