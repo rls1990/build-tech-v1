@@ -20,9 +20,10 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [x] Incorporar una calculadora orientativa al alcance previsto.
 - [x] Elegir dólares estadounidenses (USD) como moneda de la calculadora.
 - [x] Definir los tipos de proyecto de la calculadora.
-- [x] Acordar la estructura inicial de cuatro pasos y las opciones propuestas, incluida la internacionalización.
-- [x] Definir el alcance inicial de la landing page básica.
-- [ ] Definir el alcance base de los demás tipos de proyecto y concretar SEO y publicación inicial.
+- [x] Planificar el recorrido sencillo de cuatro pasos, la internacionalización, las reglas y los casos sin tarifa.
+- [x] Definir el alcance inicial de la landing page, la web corporativa y el catálogo digital básicos.
+- [x] Registrar la arquitectura propuesta de tienda: API, administración y web de cliente.
+- [ ] Aprobar precios orientativos de la tienda y concretar SEO y publicación inicial.
 - [ ] Definir mercados, opciones, precios, reglas y límites de la calculadora.
 - [ ] Decidir si se necesita formulario externo o analítica.
 
