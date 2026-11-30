@@ -17,7 +17,9 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Concretar las condiciones y garantía en cada propuesta comercial.
 - [ ] Decidir cómo presentar diseño, SEO y gestión de contenidos.
 - [ ] Confirmar proyectos, canales de contacto y permisos para publicarlos.
-- [ ] Decidir si la primera versión necesita calculadora, formulario externo o analítica.
+- [x] Incorporar una calculadora orientativa al alcance previsto.
+- [ ] Definir moneda, opciones, precios, reglas y límites de la calculadora.
+- [ ] Decidir si se necesita formulario externo o analítica.
 
 ## 2. Diseño y contenido
 
@@ -48,6 +50,7 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Construir la página de Servicios.
 - [ ] Construir la página de Proyectos con contenido verificado.
 - [ ] Construir la página de Contacto con los canales disponibles del promotor.
+- [ ] Construir la calculadora y su enlace de contacto con el promotor.
 - [ ] Conectar todas las llamadas a la acción con el contexto correcto.
 - [ ] Incorporar imágenes optimizadas y textos alternativos pertinentes.
 
@@ -56,6 +59,7 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Comprobar la compilación de producción y las rutas generadas.
 - [ ] Probar navegación y cambio de idioma conservando código y página equivalente.
 - [ ] Probar todos los contactos, campos opcionales y combinaciones de idioma y promotor.
+- [ ] Probar cálculos, opciones incompatibles, desglose y contacto desde la calculadora.
 - [ ] Verificar rutas directas, códigos desconocidos y página 404 en el alojamiento.
 - [ ] Revisar diseño en móvil y escritorio, teclado, contraste y movimiento reducido.
 - [ ] Revisar títulos, descripciones, idioma, canónicas y enlaces alternativos según la estrategia SEO acordada.

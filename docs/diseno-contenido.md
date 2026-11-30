@@ -32,4 +32,4 @@ En `public/global` hay archivos de marca; `public/home`, `public/services`, `pub
 
 > Ponemos tu proyecto en línea y te ofrecemos acompañamiento después del lanzamiento. Los servicios de alojamiento, mantenimiento y nuevas funcionalidades se acuerdan según las necesidades de tu proyecto.
 
-No es necesario mencionar al proveedor de alojamiento ni publicar precios. Las condiciones concretas se detallarán en cada propuesta comercial.
+No es necesario mencionar al proveedor de alojamiento; los importes orientativos de la calculadora quedan pendientes de definición. Las condiciones concretas se detallarán en cada propuesta comercial.

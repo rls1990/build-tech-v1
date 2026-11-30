@@ -28,5 +28,5 @@ El seguimiento detallado está en la [lista de tareas](tareas.md).
 - ¿Qué ocurre en la raíz y cómo se asignan y administran los códigos?
 - ¿Qué identidad concreta, referencias visuales, servicios y proyectos se quieren mostrar dentro de la dirección elegida?
 - ¿Qué canales de contacto se autorizan y quién revisa sus datos y traducciones?
-- ¿Se necesita calculadora, formulario externo o medición de conversiones? En su caso, definir funcionamiento y costes.
+- ¿Qué opciones, precios y reglas tendrá la calculadora? ¿Se necesita formulario externo o medición de conversiones?
 - ¿Qué dominio y alojamiento se usarán, y qué política SEO se aplicará a las variantes por promotor?

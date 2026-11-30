@@ -34,8 +34,9 @@ Las condiciones concretas se acordarán con cada cliente. Queda pendiente decidi
 2. **Servicios**: oferta, beneficios y proceso de trabajo.
 3. **Proyectos**: ejemplos verificables, descripción, tecnologías y enlaces disponibles.
 4. **Contacto**: canales disponibles para el promotor correspondiente.
+5. **Calculadora**: estimación orientativa basada en las opciones seleccionadas y acceso a contacto.
 
-La calculadora aparece en los datos anteriores, pero su inclusión, reglas y precios quedan pendientes de definir; no se presupone para la primera versión. Se ha elegido organizar estas áreas en páginas independientes.
+Se ha elegido organizar estas áreas en páginas independientes. La calculadora está prevista; sus reglas, precios y alcance se detallan en [su planificación](calculadora.md).
 
 ## Alcance inicial
 

@@ -57,7 +57,7 @@ Se ha elegido la propuesta **Estudio digital cercano**, incorporando detalles vi
 
 ## Estructura recomendada
 
-Para la primera versión se han elegido **páginas independientes** de Inicio, Servicios, Proyectos y Contacto. Inicio resume la oferta; las páginas interiores permiten profundizar sin sobrecargarla.
+Para la primera versión se han elegido **páginas independientes** de Inicio, Servicios, Proyectos, Contacto y Calculadora. Inicio resume la oferta; las páginas interiores permiten profundizar sin sobrecargarla.
 
 - **Servicios:** sitios web y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte. La presentación del diseño, SEO y gestión de contenidos queda por definir; no es necesario nombrar al proveedor de alojamiento. Para cada servicio: necesidad, solución, entregables y llamada a la acción.
 - **Proyectos:** solo trabajos autorizados y verificables; imagen, contexto, solución, tecnologías y enlaces disponibles. Los resultados se publican únicamente si están confirmados.
@@ -72,4 +72,4 @@ Para la primera versión se han elegido **páginas independientes** de Inicio, S
 4. Revisar canales de contacto y traducciones en español, inglés, portugués y neerlandés.
 5. Acordar la ruta inicial, el tratamiento de códigos desconocidos y la estrategia SEO de las variantes por promotor.
 
-Tras elegir la dirección, preparar una propuesta visual de inicio para móvil y escritorio, definir colores y tipografía, y después implementar el diseño. La calculadora permanece pendiente de decisión.
+Tras elegir la dirección, preparar una propuesta visual de inicio para móvil y escritorio, definir colores y tipografía, y después implementar el diseño. La calculadora está prevista; su funcionamiento y sus precios se definirán según [su planificación](calculadora.md).
