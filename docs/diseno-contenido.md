@@ -27,3 +27,9 @@ Los proyectos reales tendrán protagonismo y los servicios se explicarán a part
 ## Recursos existentes
 
 En `public/global` hay archivos de marca; `public/home`, `public/services`, `public/projects`, `public/contact` y `public/webcalculator` contienen imágenes del proyecto anterior. Revisar calidad, derechos de uso, pertinencia y peso antes de incorporarlas. Las siete imágenes de proyectos deben asociarse a proyectos confirmados antes de publicarse.
+
+## Mensaje propuesto para alojamiento y soporte
+
+> Ponemos tu proyecto en línea y te ofrecemos acompañamiento después del lanzamiento. Los servicios de alojamiento, mantenimiento y nuevas funcionalidades se acuerdan según las necesidades de tu proyecto.
+
+No es necesario mencionar al proveedor de alojamiento ni publicar precios. Las condiciones concretas se detallarán en cada propuesta comercial.

@@ -13,7 +13,9 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Definir qué ocurre en la raíz y en enlaces sin idioma o código.
 - [ ] Decidir si los segmentos de las páginas se traducirán y establecer la política de códigos y barras finales.
 - [x] Registrar la oferta inicial: sitios y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte.
-- [ ] Concretar alcance y condiciones del alojamiento y soporte; decidir cómo presentar diseño, SEO y gestión de contenidos.
+- [x] Definir el enfoque comercial de alojamiento, soporte y nuevas funcionalidades.
+- [ ] Concretar las condiciones y garantía en cada propuesta comercial.
+- [ ] Decidir cómo presentar diseño, SEO y gestión de contenidos.
 - [ ] Confirmar proyectos, canales de contacto y permisos para publicarlos.
 - [ ] Decidir si la primera versión necesita calculadora, formulario externo o analítica.
 
