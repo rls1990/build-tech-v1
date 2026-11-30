@@ -1,5 +1,7 @@
 # Plan de implementación
 
+El seguimiento detallado está en la [lista de tareas](tareas.md).
+
 ## Fases
 
 1. **Definición**: resolver las decisiones abiertas, revisar contenido y canales, y acordar el alcance de la primera versión.
@@ -22,7 +24,7 @@
 ## Decisiones pendientes
 
 - ¿Se mantienen los cuatro idiomas y cuál es el principal?
-- ¿Páginas independientes o una página con secciones? ¿Se traducen los segmentos de ruta?
+- ¿Se traducen los segmentos de ruta? La estructura elegida es de páginas independientes.
 - ¿Qué ocurre en la raíz y cómo se asignan y administran los códigos?
 - ¿Qué identidad concreta, referencias visuales, servicios y proyectos se quieren mostrar dentro de la dirección elegida?
 - ¿Qué canales de contacto se autorizan y quién revisa sus datos y traducciones?

@@ -19,7 +19,7 @@ La web se dirige a personas y negocios que necesitan crear o mejorar una soluci�
 3. **Proyectos**: ejemplos verificables, descripción, tecnologías y enlaces disponibles.
 4. **Contacto**: canales disponibles para el promotor correspondiente.
 
-La calculadora aparece en los datos anteriores, pero su inclusión, reglas y precios quedan pendientes de definir; no se presupone para la primera versión. También se decidirá si estas áreas serán páginas independientes o secciones de una sola página; las rutas de arquitectura ilustran la opción de páginas independientes.
+La calculadora aparece en los datos anteriores, pero su inclusión, reglas y precios quedan pendientes de definir; no se presupone para la primera versión. Se ha elegido organizar estas áreas en páginas independientes.
 
 ## Alcance inicial
 

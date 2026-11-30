@@ -1,0 +1,63 @@
+# Lista de tareas
+
+Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya realizado; las demás están pendientes. El orden refleja dependencias, aunque algunas tareas pueden avanzar en paralelo.
+
+## 1. Definición
+
+- [x] Elegir la dirección visual: estudio digital cercano con detalles premium.
+- [x] Elegir una estructura de múltiples páginas: Inicio, Servicios, Proyectos y Contacto.
+- [ ] Confirmar nombre comercial, público prioritario y propuesta de valor.
+- [ ] Confirmar idiomas iniciales y definir el idioma principal.
+- [ ] Definir qué ocurre en la raíz y en enlaces sin idioma o código.
+- [ ] Decidir si los segmentos de las páginas se traducirán y establecer la política de códigos y barras finales.
+- [ ] Confirmar servicios, proyectos, canales de contacto y permisos para publicarlos.
+- [ ] Decidir si la primera versión necesita calculadora, formulario externo o analítica.
+
+## 2. Diseño y contenido
+
+- [ ] Reunir referencias visuales y seleccionar logotipo e imágenes aprovechables.
+- [ ] Definir paleta, tipografías, espaciado, botones y estados interactivos.
+- [ ] Diseñar la página de Inicio para móvil y escritorio.
+- [ ] Definir la estructura visual de Servicios, Proyectos y Contacto.
+- [ ] Redactar textos claros para servicios, proceso, proyectos y llamadas a la acción.
+- [ ] Revisar y completar traducciones para todos los idiomas confirmados.
+- [ ] Revisar los datos y enlaces de proyectos y promotores antes de publicar.
+
+## 3. Base técnica
+
+- [x] Configurar Tailwind CSS con el plugin de Vite y cargar la hoja global.
+- [x] Crear un layout base compartido con título e idioma configurables.
+- [x] Instalar Lucide React y adaptar las importaciones heredadas de iconos.
+- [x] Sustituir las importaciones de imágenes de Next.js por rutas públicas de Astro.
+- [ ] Definir tipos y lista de idiomas soportados.
+- [ ] Validar códigos únicos y canales de contacto; revisar el campo `key` y su exposición antes de publicar.
+- [ ] Crear utilidades para generar enlaces que conserven idioma y código.
+- [ ] Generar rutas estáticas para cada combinación válida de idioma y promotor.
+- [ ] Implementar el comportamiento acordado para la raíz y rutas desconocidas.
+
+## 4. Páginas y componentes
+
+- [ ] Crear cabecera, navegación, selector de idioma y pie compartidos.
+- [ ] Construir Inicio con servicios y proyectos destacados.
+- [ ] Construir la página de Servicios.
+- [ ] Construir la página de Proyectos con contenido verificado.
+- [ ] Construir la página de Contacto con los canales disponibles del promotor.
+- [ ] Conectar todas las llamadas a la acción con el contexto correcto.
+- [ ] Incorporar imágenes optimizadas y textos alternativos pertinentes.
+
+## 5. Comprobación
+
+- [ ] Comprobar la compilación de producción y las rutas generadas.
+- [ ] Probar navegación y cambio de idioma conservando código y página equivalente.
+- [ ] Probar todos los contactos, campos opcionales y combinaciones de idioma y promotor.
+- [ ] Verificar rutas directas, códigos desconocidos y página 404 en el alojamiento.
+- [ ] Revisar diseño en móvil y escritorio, teclado, contraste y movimiento reducido.
+- [ ] Revisar títulos, descripciones, idioma, canónicas y enlaces alternativos según la estrategia SEO acordada.
+- [ ] Comprobar que la salida pública no incluya credenciales ni datos no autorizados.
+
+## 6. Publicación
+
+- [ ] Elegir dominio y alojamiento estático; configurar `site` y la ruta base si corresponde.
+- [ ] Definir SEO para las variantes por promotor y configurar el mapa del sitio si procede.
+- [ ] Desplegar y verificar la versión publicada, incluidos contactos, rutas directas y 404.
+- [ ] Documentar cómo actualizar contenido y promotores, compilar y volver a publicar.

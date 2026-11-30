@@ -57,7 +57,7 @@ Se ha elegido la propuesta **Estudio digital cercano**, incorporando detalles vi
 
 ## Estructura recomendada
 
-Para la primera versión propongo **páginas independientes** de Inicio, Servicios, Proyectos y Contacto. Inicio resume la oferta; las páginas interiores permiten profundizar sin sobrecargarla. La estructura definitiva queda sujeta a la dirección elegida y al contenido disponible.
+Para la primera versión se han elegido **páginas independientes** de Inicio, Servicios, Proyectos y Contacto. Inicio resume la oferta; las páginas interiores permiten profundizar sin sobrecargarla.
 
 - **Servicios:** aplicaciones web, sitios web, diseño adaptable, gestión de contenido, mantenimiento y optimización, siempre que la empresa confirme la oferta. Para cada servicio: necesidad, solución, entregables y llamada a la acción.
 - **Proyectos:** solo trabajos autorizados y verificables; imagen, contexto, solución, tecnologías y enlaces disponibles. Los resultados se publican únicamente si están confirmados.
