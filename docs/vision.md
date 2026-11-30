@@ -4,13 +4,23 @@
 
 Crear una web estática en Astro que presente servicios de programación y desarrollo de aplicaciones web y facilite que un cliente potencial contacte con la persona que compartió el enlace.
 
+## Nombre comercial
+
+**Lab BuildTech** es el nombre elegido para el proyecto. La disponibilidad de dominio, redes y marca queda pendiente de verificación. La elección del logotipo también está pendiente.
+
 ## Posicionamiento
 
 La dirección elegida es la de un estudio digital cercano: una empresa profesional que acompaña al cliente, con una estética clara y detalles visuales premium. Los servicios se comunicarán mediante los problemas que resuelven y se destacarán proyectos reales.
 
 ## Público y recorrido
 
-La web se dirige a personas y negocios que necesitan crear o mejorar una solución web. El recorrido principal propuesto es: comprender la oferta, conocer servicios y proyectos, y contactar al promotor asociado al enlace. La navegación debe conservar tanto el idioma como el código del promotor.
+La web se dirige principalmente a pequeños y medianos negocios, sin excluir empresas de cualquier tamaño que necesiten una solución tecnológica. Entre sus necesidades están promocionar productos y servicios, vender por internet, mostrar catálogos y mejorar la gestión interna o económica. Las soluciones pueden incluir landing pages, catálogos, comercio electrónico y aplicaciones de gestión. La oferta concreta se confirmará en la siguiente etapa.
+
+El recorrido principal propuesto es: comprender la oferta, conocer servicios y proyectos, y contactar al promotor asociado al enlace. La navegación debe conservar tanto el idioma como el código del promotor.
+
+## Oferta y acompañamiento
+
+Lab BuildTech contempla sitios web y landing pages, tiendas y catálogos digitales, y aplicaciones a medida para la gestión interna o económica. También ofrece alojamiento de los proyectos y soporte. La presentación comercial hablará de alojamiento sin mencionar un proveedor concreto; los detalles y condiciones del servicio se definirán con cada cliente. Quedan pendientes de concretar el alcance del soporte y si el diseño de interfaces, SEO y gestión de contenidos se presentarán como servicios propios o integrados.
 
 ## Estructura propuesta
 

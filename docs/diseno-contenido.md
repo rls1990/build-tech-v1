@@ -18,7 +18,7 @@ Los proyectos reales tendrán protagonismo y los servicios se explicarán a part
 
 ## Contenido por definir
 
-- Nombre comercial, logotipo definitivo, propuesta de valor y público prioritario.
+- Logotipo definitivo y propuesta de valor para Lab BuildTech, orientada principalmente a pequeños y medianos negocios.
 - Servicios ofrecidos, beneficios, proceso, alcance y llamada a la acción.
 - Proyectos reales autorizados: imágenes, descripción, resultados y enlaces verificables.
 - Nombre y canales que se mostrarán para cada promotor; mensaje inicial de contacto si se desea.

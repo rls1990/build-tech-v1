@@ -59,7 +59,7 @@ Se ha elegido la propuesta **Estudio digital cercano**, incorporando detalles vi
 
 Para la primera versión se han elegido **páginas independientes** de Inicio, Servicios, Proyectos y Contacto. Inicio resume la oferta; las páginas interiores permiten profundizar sin sobrecargarla.
 
-- **Servicios:** aplicaciones web, sitios web, diseño adaptable, gestión de contenido, mantenimiento y optimización, siempre que la empresa confirme la oferta. Para cada servicio: necesidad, solución, entregables y llamada a la acción.
+- **Servicios:** sitios web y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte. La presentación del diseño, SEO y gestión de contenidos queda por definir; no es necesario nombrar al proveedor de alojamiento. Para cada servicio: necesidad, solución, entregables y llamada a la acción.
 - **Proyectos:** solo trabajos autorizados y verificables; imagen, contexto, solución, tecnologías y enlaces disponibles. Los resultados se publican únicamente si están confirmados.
 - **Contacto:** canales disponibles del promotor de la URL, con un mensaje que explique qué información puede compartir el cliente. Sin formulario de envío hasta elegir un proveedor o servicio de recepción.
 - **Navegación:** mantener idioma y código al moverse entre páginas y al cambiar idioma; usar el mismo contexto para todas las llamadas a contacto.

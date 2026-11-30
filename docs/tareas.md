@@ -6,11 +6,15 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 
 - [x] Elegir la dirección visual: estudio digital cercano con detalles premium.
 - [x] Elegir una estructura de múltiples páginas: Inicio, Servicios, Proyectos y Contacto.
-- [ ] Confirmar nombre comercial, público prioritario y propuesta de valor.
+- [x] Elegir nombre comercial: Lab BuildTech.
+- [x] Definir público prioritario: pequeños y medianos negocios, sin excluir otras empresas.
+- [ ] Definir la propuesta de valor y verificar disponibilidad del nombre y dominio.
 - [ ] Confirmar idiomas iniciales y definir el idioma principal.
 - [ ] Definir qué ocurre en la raíz y en enlaces sin idioma o código.
 - [ ] Decidir si los segmentos de las páginas se traducirán y establecer la política de códigos y barras finales.
-- [ ] Confirmar servicios, proyectos, canales de contacto y permisos para publicarlos.
+- [x] Registrar la oferta inicial: sitios y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte.
+- [ ] Concretar alcance y condiciones del alojamiento y soporte; decidir cómo presentar diseño, SEO y gestión de contenidos.
+- [ ] Confirmar proyectos, canales de contacto y permisos para publicarlos.
 - [ ] Decidir si la primera versión necesita calculadora, formulario externo o analítica.
 
 ## 2. Diseño y contenido
