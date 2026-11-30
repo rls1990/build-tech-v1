@@ -45,6 +45,12 @@ El contacto debe dirigirse al promotor asociado a la URL. Si se incluye el resum
 - Separar textos traducibles, configuración de opciones y reglas de cálculo; validar opciones y datos, y probar combinaciones y exclusiones relevantes. Evitar depender de un servicio de pago o servidor para realizar la estimación.
 - Diseñar para teclado y móvil, con etiquetas claras y resultados anunciados de forma accesible. Mantener una vía de contacto disponible si JavaScript está desactivado.
 
+## Landing page básica
+
+El punto de partida acordado incluye una página de hasta cinco secciones (presentación, beneficios o servicios, información adicional, preguntas frecuentes y contacto), diseño adaptable a móvil y escritorio, un idioma, textos e imágenes proporcionados por el cliente, botones de contacto y enlaces a redes sociales, configuración SEO básica y publicación inicial.
+
+Se contemplan como extras idiomas adicionales, secciones adicionales, formulario, reservas, gestión de contenidos y diseño personalizado. El alojamiento recurrente y el soporte se presentan por separado cuando corresponda. El precio base, los importes de los extras y el alcance concreto del SEO y la publicación inicial están pendientes de definir.
+
 ## Moneda
 
 Las estimaciones se mostrarán en **dólares estadounidenses (USD)**. Los mercados, impuestos y posibles conversiones quedan pendientes de definir.
