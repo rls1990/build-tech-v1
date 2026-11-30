@@ -1,12 +1,3 @@
-import type { StaticImageData } from "next/image";
-import Image1 from "@/public/projects/p1.jpg";
-import Image2 from "@/public/projects/p2.jpg";
-import Image3 from "@/public/projects/p3.jpg";
-import Image4 from "@/public/projects/p4.jpg";
-import Image5 from "@/public/projects/p5.jpg";
-import Image6 from "@/public/projects/p6.jpg";
-import Image7 from "@/public/projects/p7.jpg";
-
 export interface ProjectType {
   id: string;
   title: string;
@@ -15,7 +6,7 @@ export interface ProjectType {
   tecnologies: string[];
   urlGithub?: string;
   urlDemo?: string;
-  image: StaticImageData | string;
+  image: string;
 }
 
 interface ProjectDataTypeconst {
@@ -81,7 +72,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Sitio web corporativo para Xpress Remodeling Services, especializado en remodelaciones de interiores, baños y terrazas. Desarrollado con Next.js, React y Tailwind CSS, ofrece una experiencia moderna, rápida y responsiva que destaca la calidad del servicio y la satisfacción de los clientes.",
         urlDemo: "https://xpresser.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image1,
+        image: "/projects/p1.jpg",
       },
       {
         id: "roilandev-v1",
@@ -93,7 +84,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/roilandev-v1.git",
         urlDemo: "https://roilandev.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image2,
+        image: "/projects/p2.jpg",
       },
       {
         id: "store-front-dropshipping",
@@ -105,7 +96,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/store-front-dropshipping.git",
         urlDemo: "https://storealdinho.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image3,
+        image: "/projects/p3.jpg",
       },
       {
         id: "notas-estudiantes",
@@ -117,7 +108,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub:
           "https://github.com/BigCatalyst/notas_estudiantes_front_next.git",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image4,
+        image: "/projects/p4.jpg",
       },
       {
         id: "mirelis-nail-front",
@@ -128,7 +119,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Catálogo digital interactivo para un negocio de manicura, con arquitectura servidor-cliente que garantiza buena experiencia de usuario y gestión eficiente del contenido.",
         tecnologies: ["react", "axios", "mui"],
         urlGithub: "https://github.com/rls1990/CatalogoMirelysNails.git",
-        image: Image5,
+        image: "/projects/p5.jpg",
       },
       {
         id: "mirelis-nail-api",
@@ -139,7 +130,7 @@ export const projects_data: ProjectDataTypeconst = {
           "La API usa Express y MongoDB para gestionar de manera sencilla y segura un catálogo de servicios de manicura, permitiendo crear, leer, actualizar y borrar datos. Además, integra autenticación con JWT para controlar el acceso a funciones protegidas.",
         tecnologies: ["mongodb", "express"],
         urlGithub: "https://github.com/rls1990/ApiMirelysNails.git",
-        image: Image6,
+        image: "/projects/p6.jpg",
       },
       {
         id: "formulario-medico",
@@ -150,7 +141,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Aplicación web para el registro y gestión segura y ágil de la historia clínica de pacientes, optimizando la atención médica.",
         tecnologies: ["react", "mongodb", "express"],
         urlGithub: "https://github.com/rls1990/formulario-medico.git",
-        image: Image7,
+        image: "/projects/p7.jpg",
       },
     ],
   },
@@ -173,7 +164,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Site corporativo para a Xpress Remodeling Services, especializada em remodelações de interiores, banheiros e terraços. Desenvolvido com Next.js, React e Tailwind CSS, oferece uma experiência moderna, rápida e responsiva que destaca a qualidade do serviço e a satisfação dos clientes.",
         urlDemo: "https://xpresser.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image1,
+        image: "/projects/p1.jpg",
       },
       {
         id: "roilandev-v1",
@@ -185,7 +176,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/roilandev-v1.git",
         urlDemo: "https://roilandev.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image2,
+        image: "/projects/p2.jpg",
       },
       {
         id: "store-front-dropshipping",
@@ -197,7 +188,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/store-front-dropshipping.git",
         urlDemo: "https://storealdinho.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image3,
+        image: "/projects/p3.jpg",
       },
       {
         id: "notas-estudiantes",
@@ -209,7 +200,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub:
           "https://github.com/BigCatalyst/notas_estudiantes_front_next.git",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image4,
+        image: "/projects/p4.jpg",
       },
       {
         id: "mirelis-nail-front",
@@ -220,7 +211,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Catálogo digital interativo para um negócio de manicure, com arquitetura servidor-cliente que garante boa experiência de usuário e gestão eficiente do conteúdo.",
         tecnologies: ["react", "axios", "mui"],
         urlGithub: "https://github.com/rls1990/CatalogoMirelysNails.git",
-        image: Image5,
+        image: "/projects/p5.jpg",
       },
       {
         id: "mirelis-nail-api",
@@ -231,7 +222,7 @@ export const projects_data: ProjectDataTypeconst = {
           "A API usa Express e MongoDB para gerenciar de maneira simples e segura um catálogo de serviços de manicure, permitindo criar, ler, atualizar e apagar dados. Além disso, integra autenticação com JWT para controlar o acesso a funções protegidas.",
         tecnologies: ["mongodb", "express"],
         urlGithub: "https://github.com/rls1990/ApiMirelysNails.git",
-        image: Image6,
+        image: "/projects/p6.jpg",
       },
       {
         id: "formulario-medico",
@@ -242,7 +233,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Aplicação web para o registro e gestão segura e ágil do histórico clínico de pacientes, otimizando o atendimento médico.",
         tecnologies: ["react", "mongodb", "express"],
         urlGithub: "https://github.com/rls1990/formulario-medico.git",
-        image: Image7,
+        image: "/projects/p7.jpg",
       },
     ],
   },
@@ -265,7 +256,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Corporate website for Xpress Remodeling Services, specialized in interior, bathroom, and terrace remodeling. Developed with Next.js, React, and Tailwind CSS, it offers a modern, fast, and responsive experience that highlights service quality and customer satisfaction.",
         urlDemo: "https://xpresser.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image1,
+        image: "/projects/p1.jpg",
       },
       {
         id: "roilandev-v1",
@@ -277,7 +268,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/roilandev-v1.git",
         urlDemo: "https://roilandev.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image2,
+        image: "/projects/p2.jpg",
       },
       {
         id: "store-front-dropshipping",
@@ -289,7 +280,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/store-front-dropshipping.git",
         urlDemo: "https://storealdinho.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image3,
+        image: "/projects/p3.jpg",
       },
       {
         id: "notas-estudiantes",
@@ -301,7 +292,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub:
           "https://github.com/BigCatalyst/notas_estudiantes_front_next.git",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image4,
+        image: "/projects/p4.jpg",
       },
       {
         id: "mirelis-nail-front",
@@ -312,7 +303,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Interactive digital catalog for a manicure business, with client-server architecture that ensures good user experience and efficient content management.",
         tecnologies: ["react", "axios", "mui"],
         urlGithub: "https://github.com/rls1990/CatalogoMirelysNails.git",
-        image: Image5,
+        image: "/projects/p5.jpg",
       },
       {
         id: "mirelis-nail-api",
@@ -323,7 +314,7 @@ export const projects_data: ProjectDataTypeconst = {
           "The API uses Express and MongoDB to simply and securely manage a manicure service catalog, allowing data creation, reading, updating, and deletion. Additionally, it integrates JWT authentication to control access to protected functions.",
         tecnologies: ["mongodb", "express"],
         urlGithub: "https://github.com/rls1990/ApiMirelysNails.git",
-        image: Image6,
+        image: "/projects/p6.jpg",
       },
       {
         id: "formulario-medico",
@@ -334,7 +325,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Web application for secure and efficient recording and management of patient medical histories, optimizing medical care.",
         tecnologies: ["react", "mongodb", "express"],
         urlGithub: "https://github.com/rls1990/formulario-medico.git",
-        image: Image7,
+        image: "/projects/p7.jpg",
       },
     ],
   },
@@ -357,7 +348,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Corporate website voor Xpress Remodeling Services, gespecialiseerd in renovaties van interieurs, badkamers en terrassen. Ontwikkeld met Next.js, React en Tailwind CSS, biedt een moderne, snelle en responsieve ervaring die de kwaliteit van de dienst en klanttevredenheid benadrukt.",
         urlDemo: "https://xpresser.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image1,
+        image: "/projects/p1.jpg",
       },
       {
         id: "roilandev-v1",
@@ -369,7 +360,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/roilandev-v1.git",
         urlDemo: "https://roilandev.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        image: Image2,
+        image: "/projects/p2.jpg",
       },
       {
         id: "store-front-dropshipping",
@@ -381,7 +372,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub: "https://github.com/rls1990/store-front-dropshipping.git",
         urlDemo: "https://storealdinho.netlify.app/",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image3,
+        image: "/projects/p3.jpg",
       },
       {
         id: "notas-estudiantes",
@@ -393,7 +384,7 @@ export const projects_data: ProjectDataTypeconst = {
         urlGithub:
           "https://github.com/BigCatalyst/notas_estudiantes_front_next.git",
         tecnologies: ["Nextjs", "react", "tailwindcss"],
-        image: Image4,
+        image: "/projects/p4.jpg",
       },
       {
         id: "mirelis-nail-front",
@@ -404,7 +395,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Interactieve digitale catalogus voor een manicurebedrijf met een client-server architectuur die een goede gebruikerservaring en efficiënt contentbeheer garandeert.",
         tecnologies: ["react", "axios", "mui"],
         urlGithub: "https://github.com/rls1990/CatalogoMirelysNails.git",
-        image: Image5,
+        image: "/projects/p5.jpg",
       },
       {
         id: "mirelis-nail-api",
@@ -415,7 +406,7 @@ export const projects_data: ProjectDataTypeconst = {
           "De API gebruikt Express en MongoDB om op een eenvoudige en veilige manier een manicure-diensten catalogus te beheren, met mogelijkheden voor creëren, lezen, bijwerken en verwijderen van gegevens. Bovendien integreert het authenticatie met JWT om toegang tot beveiligde functies te beheren.",
         tecnologies: ["mongodb", "express"],
         urlGithub: "https://github.com/rls1990/ApiMirelysNails.git",
-        image: Image6,
+        image: "/projects/p6.jpg",
       },
       {
         id: "formulario-medico",
@@ -426,7 +417,7 @@ export const projects_data: ProjectDataTypeconst = {
           "Webapplicatie voor het veilig en efficiënt registreren en beheren van medische dossiers van patiënten, waarmee de medische zorg wordt geoptimaliseerd.",
         tecnologies: ["react", "mongodb", "express"],
         urlGithub: "https://github.com/rls1990/formulario-medico.git",
-        image: Image7,
+        image: "/projects/p7.jpg",
       },
     ],
   },

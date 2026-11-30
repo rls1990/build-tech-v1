@@ -1,8 +1,4 @@
-import type { IconType } from "react-icons";
-import { FaBolt } from "react-icons/fa6";
-import { IoRocketSharp } from "react-icons/io5";
-import { MdDesignServices } from "react-icons/md";
-import { SiStrapi } from "react-icons/si";
+import { Zap, Rocket, Palette, Database, type LucideIcon } from "lucide-react";
 
 interface HomeDataType {
   es: {
@@ -40,7 +36,7 @@ export interface ServiceSectionType {
   subtitle: string;
   text_services_link: string;
   list_services: {
-    Icon: IconType;
+    Icon: LucideIcon;
     title: string;
     subtitle: string;
   }[];
@@ -74,23 +70,23 @@ export const home_data: HomeDataType = {
       text_services_link: "Ver Servicios",
       list_services: [
         {
-          Icon: FaBolt,
+          Icon: Zap,
           title: "Aplicaciones Web de Alto Rendimiento",
           subtitle: "Desarrollo dinámico con Next.js y React.",
         },
         {
-          Icon: IoRocketSharp,
+          Icon: Rocket,
           title: "Sitios Web Estáticos Ultra Rápidos",
           subtitle: "Creación de blogs y portafolios con Astro.",
         },
         {
-          Icon: MdDesignServices,
+          Icon: Palette,
           title: "Diseño Profesional y Responsive",
           subtitle:
             "Interfaces modernas adaptadas a cualquier dispositivo con Tailwind CSS.",
         },
         {
-          Icon: SiStrapi,
+          Icon: Database,
           title: "Gestión de Contenido sin límites",
           subtitle: "Te damos el control total de tu web con Strapi.",
         },
@@ -136,23 +132,23 @@ export const home_data: HomeDataType = {
       text_services_link: "Veja Serviços",
       list_services: [
         {
-          Icon: FaBolt,
+          Icon: Zap,
           title: "Aplicações Web de Alto Desempenho",
           subtitle: "Desenvolvimento dinâmico com Next.js e React.",
         },
         {
-          Icon: IoRocketSharp,
+          Icon: Rocket,
           title: "Sites Web Estáticos Ultra Rápidos",
           subtitle: "Criação de blogs e portfólios com Astro.",
         },
         {
-          Icon: MdDesignServices,
+          Icon: Palette,
           title: "Design Profissional e Responsivo",
           subtitle:
             "Interfaces modernas adaptadas a qualquer dispositivo com Tailwind CSS.",
         },
         {
-          Icon: SiStrapi,
+          Icon: Database,
           title: "Gestão de Conteúdo sem limites",
           subtitle: "Damos total controle do seu site com Strapi.",
         },
@@ -198,23 +194,23 @@ export const home_data: HomeDataType = {
       text_services_link: "View Services",
       list_services: [
         {
-          Icon: FaBolt,
+          Icon: Zap,
           title: "High-Performance Web Applications",
           subtitle: "Dynamic development with Next.js and React.",
         },
         {
-          Icon: IoRocketSharp,
+          Icon: Rocket,
           title: "Ultra-Fast Static Websites",
           subtitle: "Creating blogs and portfolios with Astro.",
         },
         {
-          Icon: MdDesignServices,
+          Icon: Palette,
           title: "Professional and Responsive Design",
           subtitle:
             "Modern interfaces adapted to any device with Tailwind CSS.",
         },
         {
-          Icon: SiStrapi,
+          Icon: Database,
           title: "Unlimited Content Management",
           subtitle: "We give you full control of your website with Strapi.",
         },
@@ -260,23 +256,23 @@ export const home_data: HomeDataType = {
       text_services_link: "Zie Diensten",
       list_services: [
         {
-          Icon: FaBolt,
+          Icon: Zap,
           title: "Hoogwaardige webapplicaties",
           subtitle: "Dynamische ontwikkeling met Next.js en React.",
         },
         {
-          Icon: IoRocketSharp,
+          Icon: Rocket,
           title: "Ultrasnelle statische websites",
           subtitle: "Blogs en portfolio's maken met Astro.",
         },
         {
-          Icon: MdDesignServices,
+          Icon: Palette,
           title: "Professioneel en responsief ontwerp",
           subtitle:
             "Moderne interfaces aangepast aan elk apparaat met Tailwind CSS.",
         },
         {
-          Icon: SiStrapi,
+          Icon: Database,
           title: "Contentbeheer zonder grenzen",
           subtitle: "Met Strapi krijgt u volledige controle over uw website.",
         },
