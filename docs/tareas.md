@@ -21,7 +21,8 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [x] Definir el enfoque comercial de alojamiento, soporte y nuevas funcionalidades.
 - [ ] Concretar las condiciones y garantía en cada propuesta comercial.
 - [ ] Decidir cómo presentar diseño, SEO y gestión de contenidos.
-- [ ] Confirmar proyectos, canales de contacto y permisos para publicarlos.
+- [x] Confirmar con el propietario que los proyectos registrados son reales.
+- [ ] Revisar qué proyectos, imágenes y canales se pueden publicar y comprobar sus enlaces y descripciones.
 - [x] Incorporar una calculadora orientativa al alcance previsto.
 - [x] Elegir dólares estadounidenses (USD) como moneda de la calculadora.
 - [x] Definir los tipos de proyecto de la calculadora.
@@ -52,11 +53,12 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [x] Sustituir las importaciones de imágenes de Next.js por rutas públicas de Astro.
 - [ ] Definir tipos y lista de idiomas soportados.
 - [ ] Validar códigos únicos y canales de contacto; revisar el campo `key` y su exposición antes de publicar.
-- [ ] Crear utilidades para generar enlaces que conserven idioma y código.
+- [x] Crear utilidades para generar enlaces que conserven idioma y código.
 - [x] Elegir generación estática de rutas y React para la interactividad necesaria.
-- [ ] Generar rutas estáticas para cada combinación válida de idioma y promotor.
+- [x] Generar rutas estáticas para cada combinación válida de idioma y promotor.
 - [x] Definir página 404 para códigos desconocidos, con enlace al inicio del usuario predeterminado.
-- [ ] Implementar las redirecciones de entrada y la página 404 con su enlace al inicio.
+- [x] Implementar las redirecciones de entrada y la página 404 con su enlace al inicio.
+- [ ] Verificar redirecciones, rutas directas y respuesta 404 en el alojamiento definitivo.
 
 ## 4. Páginas y componentes
 

@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { defaultPath } from "../lib/routes";
+---
+<BaseLayout title="Página no encontrada | Lab BuildTech" lang="es">
+  <main>
+    <h1>Página no encontrada</h1>
+    <p>La dirección no existe o ya no está disponible.</p>
+    <a href={defaultPath("es")}>Ir al inicio</a>
+  </main>
+</BaseLayout>

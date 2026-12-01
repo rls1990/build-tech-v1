@@ -1,0 +1,17 @@
+---
+import { defaultPath, locales } from "../../lib/routes";
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const target = defaultPath(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <title>Lab BuildTech</title>
+  </head>
+  <body><p><a href={target}>{lang === "es" ? "Ir a Lab BuildTech" : "Go to Lab BuildTech"}</a></p></body>
+</html>

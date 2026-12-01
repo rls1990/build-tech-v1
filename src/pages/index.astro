@@ -1,7 +1,13 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { defaultPath } from "../lib/routes";
+const target = defaultPath("es");
 ---
-
-<BaseLayout title="Astro">
-  <h1 class="text-3xl font-bold">Astro</h1>
-</BaseLayout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <title>Lab BuildTech</title>
+  </head>
+  <body><p>Ir a <a href={target}>Lab BuildTech</a>.</p></body>
+</html>

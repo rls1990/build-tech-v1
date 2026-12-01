@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { locales, pagePaths, pathFor, validateUsers } from "../../../lib/routes";
+import { navItems } from "../../../data/navbar-items";
+import { homeContent } from "../../../data/home";
+import { servicesContent } from "../../../data/services";
+import { projectsContent } from "../../../data/projects";
+import { calculatorContent } from "../../../data/calculator";
+import { contactContent } from "../../../data/contacts";
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => validateUsers().flatMap((user) => pagePaths.map((page) => ({
+    params: { lang, code: user.code, page: page || undefined },
+    props: { lang, code: user.code, page, contact: { email: user.email, phone: user.phone, whatsapp: user.watsapp, facebook: user.facebook } },
+  }))));
+}
+const { lang, code, page, contact } = Astro.props;
+const content = page === "services" ? servicesContent[lang] : page === "projects" ? projectsContent[lang] : page === "calculator" ? calculatorContent[lang] : page === "contact" ? contactContent[lang] : homeContent[lang].hero;
+const labels = contactContent[lang];
+---
+<BaseLayout title={`${content.title} | Lab BuildTech`} lang={lang}>
+  <header>
+    <a href={pathFor(lang, code)}>Lab BuildTech</a>
+    <nav aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
+      {navItems.map((item) => <a href={pathFor(lang, code, item.path)} aria-current={page === item.path ? "page" : undefined}>{item.label[lang]}</a>)}
+    </nav>
+    <nav aria-label={lang === "es" ? "Idioma" : "Language"}>
+      {locales.map((locale) => <a href={pathFor(locale, code, page)} lang={locale} hreflang={locale} aria-current={lang === locale ? "true" : undefined}>{locale === "es" ? "Español" : "English"}</a>)}
+    </nav>
+  </header>
+  <main>
+    <h1>{content.title}</h1>
+    <p>{content.description}</p>
+    {page === "calculator" && <p>{calculatorContent[lang].customQuote}</p>}
+  </main>
+  <footer>
+    <h2>{labels.channelsTitle}</h2>
+    {contact.email && <a href={`mailto:${contact.email}`}>{labels.email}</a>}
+    {contact.phone && <a href={`tel:${contact.phone}`}>{labels.phone}</a>}
+    {contact.whatsapp && <a href={contact.whatsapp}>{labels.whatsapp}</a>}
+    {contact.facebook && <a href={contact.facebook}>{labels.facebook}</a>}
+  </footer>
+</BaseLayout>

@@ -46,7 +46,7 @@ En escritorio, utilizar una composición amplia y dos columnas cuando aporte cla
 
 ## Recursos existentes
 
-En `public/global` hay archivos de marca; `public/home`, `public/services`, `public/projects`, `public/contact` y `public/webcalculator` contienen imágenes del proyecto anterior. Revisar calidad, derechos de uso, pertinencia y peso antes de incorporarlas. Las siete imágenes de proyectos deben asociarse a proyectos confirmados antes de publicarse.
+En `public/global` hay archivos de marca; `public/home`, `public/services`, `public/projects`, `public/contact` y `public/webcalculator` contienen imágenes del proyecto anterior. Revisar calidad, derechos de uso, pertinencia y peso antes de incorporarlas. El propietario confirmó que los proyectos registrados son reales; antes de publicarlos, revisar la correspondencia de las imágenes, los enlaces, las descripciones y los permisos necesarios.
 
 ## Mensaje propuesto para alojamiento y soporte
 
