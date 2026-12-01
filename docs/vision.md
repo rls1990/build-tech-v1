@@ -41,7 +41,7 @@ Se ha elegido organizar estas áreas en páginas independientes. La calculadora 
 ## Alcance inicial
 
 - Contenido inicial en español e inglés, sujeto a revisión. Portugués y neerlandés quedan como posibles ampliaciones.
-- Una URL compartible por idioma y promotor; la raíz mostrará la web en español con el contacto general de la empresa.
+- Una URL compartible por idioma y promotor; la raíz dirigirá a la URL en español con el código del primer usuario, cuyo contacto será el general.
 - Contacto mediante enlaces apropiados a los canales disponibles; no se presupone un servidor ni un formulario funcional.
 - Diseño adaptable, accesible, rápido y orientado a conversión.
 - Generación estática y despliegue en alojamiento compatible con archivos estáticos.

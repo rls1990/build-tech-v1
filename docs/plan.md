@@ -25,7 +25,7 @@ El seguimiento detallado está en la [lista de tareas](tareas.md).
 
 - ¿Se mantienen los cuatro idiomas y cuál es el principal?
 - ¿Se traducen los segmentos de ruta? La estructura elegida es de páginas independientes.
-- ¿Cómo se comportan las demás URLs incompletas y cómo se asignan y administran los códigos? El primer contacto de la lista será el contacto general.
+- ¿Cómo se comportan las demás URLs incompletas y cómo se asignan y administran los códigos? El primer usuario será el predeterminado y su código se usará en las URL de entrada general.
 - ¿Qué identidad concreta, referencias visuales, servicios y proyectos se quieren mostrar dentro de la dirección elegida?
 - ¿Qué canales de contacto se autorizan y quién revisa sus datos y traducciones?
 - ¿Qué opciones, precios y reglas tendrá la calculadora? ¿Se necesita formulario externo o medición de conversiones?

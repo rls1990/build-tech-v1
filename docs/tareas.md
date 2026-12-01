@@ -11,9 +11,10 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Definir la propuesta de valor y verificar disponibilidad del nombre y dominio.
 - [x] Elegir español e inglés como idiomas iniciales.
 - [x] Elegir español como idioma principal.
-- [x] Definir la raíz: español y contacto general de Lab BuildTech, sin promotor.
+- [x] Definir la raíz: español y redirección a la URL con el código del primer usuario.
 - [x] Establecer el primer contacto de `src/data/users-code.ts` como contacto general.
-- [ ] Definir el comportamiento de otras URLs incompletas y validar que exista el contacto general.
+- [x] Definir `/es/` y `/en/`: dirigir a la URL del idioma con el código del primer usuario.
+- [ ] Validar el primer usuario y definir el comportamiento de otras URLs incompletas.
 - [ ] Decidir si los segmentos de las páginas se traducirán y establecer la política de códigos y barras finales.
 - [x] Registrar la oferta inicial: sitios y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte.
 - [x] Definir el enfoque comercial de alojamiento, soporte y nuevas funcionalidades.
