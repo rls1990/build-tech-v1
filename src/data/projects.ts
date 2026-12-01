@@ -422,3 +422,9 @@ export const projects_data: ProjectDataTypeconst = {
     ],
   },
 };
+
+// Textos de la nueva vista; revisar y autorizar los proyectos heredados antes de mostrarlos.
+export const projectsContent = {
+  es: { title: "Proyectos que llevan ideas a la web", description: "Conoce algunos de los proyectos en los que hemos trabajado.", contactAction: "Cuéntanos tu proyecto" },
+  en: { title: "Projects that bring ideas to the web", description: "Explore some of the projects we have worked on.", contactAction: "Tell us about your project" },
+} as const;

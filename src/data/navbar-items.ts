@@ -1,41 +1,15 @@
-import { FolderKanban, House, Share2, BriefcaseBusiness, type LucideIcon } from "lucide-react";
+import type { HomeLocale } from "./home";
 
-interface NavItemType {
+interface NavItem {
   id: string;
-  name: { es: string; en: string; pt: string; nl: string };
-  url: string;
-  Icon?: LucideIcon;
+  label: Record<HomeLocale, string>;
+  path: string;
 }
 
-export const nav_items: NavItemType[] = [
-  {
-    id: "navitem1",
-    name: { es: "Inicio", en: "Home", pt: "Começar", nl: "Begin" },
-    url: "",
-    Icon: House,
-  },
-  {
-    id: "navitem2",
-    name: { es: "Servicios", en: "Services", pt: "Serviços", nl: "Diensten" },
-    url: "services",
-    Icon: BriefcaseBusiness,
-  },
-  {
-    id: "navitem3",
-    name: { es: "Proyectos", en: "Projects", pt: "Projetos", nl: "Projecten" },
-    url: "projects",
-    Icon: FolderKanban,
-  },
-  // {
-  //     id: "navitem4",
-  //     name: { es: "Calculadora Web", en: "Web calculator", pt: "Calculadora da Web" },
-  //     url: "calculator",
-  //     Icon: Calculator
-  // },
-  {
-    id: "navitem5",
-    name: { es: "Contacto", en: "Contact", pt: "Contato", nl: "Contact" },
-    url: "contact",
-    Icon: Share2,
-  },
+export const navItems: NavItem[] = [
+  { id: "home", label: { es: "Inicio", en: "Home" }, path: "" },
+  { id: "services", label: { es: "Servicios", en: "Services" }, path: "services" },
+  { id: "projects", label: { es: "Proyectos", en: "Projects" }, path: "projects" },
+  { id: "calculator", label: { es: "Calculadora", en: "Calculator" }, path: "calculator" },
+  { id: "contact", label: { es: "Contacto", en: "Contact" }, path: "contact" },
 ];

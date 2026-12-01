@@ -6,7 +6,7 @@ Crear una página interactiva que permita al visitante describir de forma sencil
 
 ## Estado actual
 
-`src/data/calculator.ts` contiene únicamente textos de cabecera en cuatro idiomas y una referencia a una imagen. No contiene opciones, precios, moneda, fórmula ni lógica de cálculo. Su exportación se llama `calcularor_data` y contiene traducciones que necesitan revisión; se adaptará cuando se construya la funcionalidad. En `navbar-items.ts` hay una entrada de calculadora comentada, no una página implementada.
+`src/data/calculator.ts` contiene textos iniciales en español e inglés, los tipos de proyecto y los nombres de los pasos. Aún no contiene precios, reglas ni lógica de cálculo. La navegación incluye la calculadora como destino previsto; la página todavía no está implementada.
 
 ## Tipos de proyecto
 

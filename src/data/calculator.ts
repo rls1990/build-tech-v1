@@ -1,42 +1,44 @@
-export const calcularor_data = {
+import type { HomeLocale } from "./home";
+
+interface CalculatorContent {
+  title: string;
+  description: string;
+  types: { id: string; label: string; description: string }[];
+  steps: { project: string; details: string; features: string; result: string };
+  customQuote: string;
+  estimateDisclaimer: string;
+  contactAction: string;
+}
+
+export const calculatorContent = {
   es: {
-    hero: {
-      title: "Calcula el Costo de tu Proyecto.",
-      subtitle:
-        "Elige las opciones que mejor se adapten a tus necesidades y obtén una estimación de inversión.",
-      img_url: "/webcalculator/bg-hero.png",
-      text_services_link: "Ver Servicios",
-      text_projects_link: "Ver Proyectos",
-    },
-  },
-  pt: {
-    hero: {
-      title: "Calcule o custo do seu projeto.",
-      subtitle:
-        "Escolha as opções que melhor se adaptam às suas necessidades e obtenha uma estimativa de investimento.",
-      img_url: "/webcalculator/bg-hero.png",
-      text_services_link: "Veja serviços",
-      text_projects_link: "Ver Proyectos",
-    },
+    title: "Calcula una inversión orientativa",
+    description: "Cuéntanos qué necesitas y obtén una idea aproximada del coste de tu proyecto en USD.",
+    types: [
+      { id: "landing", label: "Landing page", description: "Presenta una oferta en una sola página." },
+      { id: "corporate", label: "Web corporativa", description: "Presenta tu empresa y sus servicios." },
+      { id: "catalog", label: "Catálogo digital", description: "Muestra tus productos y recibe consultas." },
+      { id: "ecommerce", label: "Tienda en línea", description: "Ofrece tus productos para vender en internet." },
+      { id: "custom", label: "Aplicación web a medida", description: "Crea una herramienta para los procesos de tu negocio." },
+    ],
+    steps: { project: "¿Qué necesitas?", details: "Cuéntanos el tamaño de tu proyecto", features: "¿Qué necesitas que haga?", result: "Tu estimación" },
+    customQuote: "Necesitamos conocer un poco más tu proyecto para preparar una propuesta personalizada.",
+    estimateDisclaimer: "Esta estimación es orientativa. El presupuesto final se define después de revisar tu proyecto.",
+    contactAction: "Consultar mi proyecto",
   },
   en: {
-    hero: {
-      title: "Calculate the cost of your project.",
-      subtitle:
-        "Choose the options that best adapt to your needs and get an investment estimate.",
-      img_url: "/webcalculator/bg-hero.png",
-      text_services_link: "View Services",
-      text_projects_link: "View Projects",
-    },
+    title: "Get an indicative estimate",
+    description: "Tell us what you need and get an approximate idea of your project's cost in USD.",
+    types: [
+      { id: "landing", label: "Landing page", description: "Present an offer on a single page." },
+      { id: "corporate", label: "Business website", description: "Introduce your business and its services." },
+      { id: "catalog", label: "Digital catalog", description: "Showcase your products and receive inquiries." },
+      { id: "ecommerce", label: "Online store", description: "Offer your products for sale online." },
+      { id: "custom", label: "Custom web application", description: "Create a tool for your business processes." },
+    ],
+    steps: { project: "What do you need?", details: "Tell us about your project size", features: "What should it do?", result: "Your estimate" },
+    customQuote: "We need to learn a little more about your project before preparing a tailored proposal.",
+    estimateDisclaimer: "This estimate is indicative. Your final quote will be prepared after we review your project.",
+    contactAction: "Discuss my project",
   },
-  nl: {
-    hero: {
-      title: "Bereken de kosten van uw project.",
-      subtitle:
-        "Kies de opties die het beste bij uw behoeften passen en ontvang een schatting van de investering.",
-      img_url: "/webcalculator/bg-hero.png",
-      text_services_link: "Bekijk Diensten",
-      text_projects_link: "Bekijk Projecten",
-    },
-  },
-};
+} satisfies Record<HomeLocale, CalculatorContent>;
