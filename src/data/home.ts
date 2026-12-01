@@ -1,305 +1,119 @@
-import { Zap, Rocket, Palette, Database, type LucideIcon } from "lucide-react";
+/** Textos propuestos para la nueva página de inicio. */
+export type HomeLocale = "es" | "en";
 
-interface HomeDataType {
-  es: {
-    hero: HeroType;
-    services_section: ServiceSectionType;
-    projects_section: ProjectSectionType;
-  };
-  pt: {
-    hero: HeroType;
-    services_section: ServiceSectionType;
-    projects_section: ProjectSectionType;
-  };
-  en: {
-    hero: HeroType;
-    services_section: ServiceSectionType;
-    projects_section: ProjectSectionType;
-  };
-  nl: {
-    hero: HeroType;
-    services_section: ServiceSectionType;
-    projects_section: ProjectSectionType;
-  };
-}
-
-interface HeroType {
-  title: string;
-  subtitle: string;
-  img_url: string;
-  text_services_link: string;
-  text_projects_link: string;
-}
-
-export interface ServiceSectionType {
-  title: string;
-  subtitle: string;
-  text_services_link: string;
-  list_services: {
-    Icon: LucideIcon;
+interface HomeContent {
+  hero: {
+    eyebrow: string;
     title: string;
-    subtitle: string;
-  }[];
+    description: string;
+    contactAction: string;
+    projectsAction: string;
+  };
+  services: {
+    title: string;
+    description: string;
+    items: { title: string; description: string }[];
+    action: string;
+  };
+  projects: { title: string; description: string; action: string };
+  process: {
+    title: string;
+    description: string;
+    steps: { title: string; description: string }[];
+  };
+  calculator: { title: string; description: string; action: string };
+  contact: { title: string; description: string; action: string };
 }
 
-export interface ProjectSectionType {
-  title: string;
-  subtitle: string;
-  text_projects_link: string;
-  list_projects: {
-    name: string;
-    url: string;
-    techs: string[];
-  }[];
-}
-
-export const home_data: HomeDataType = {
+export const homeContent = {
   es: {
     hero: {
-      title: "Tu idea, nuestra innovación. Creamos el futuro de tu web.",
-      subtitle:
-        "Desarrollamos soluciones digitales ultra-rápidas, escalables y con un diseño impecable, utilizando las tecnologías más avanzadas del mercado.",
-      img_url: "/home/bg-hero.jpg",
-      text_services_link: "Ver Servicios",
-      text_projects_link: "Ver Proyectos",
+      eyebrow: "Desarrollo web para tu negocio",
+      title: "Tu negocio tiene una idea. Hagámosla realidad en la web.",
+      description: "En Lab BuildTech creamos sitios y aplicaciones web adaptados a las necesidades de tu negocio. Te acompañamos desde la primera conversación hasta la puesta en marcha.",
+      contactAction: "Cuéntanos tu proyecto",
+      projectsAction: "Ver proyectos",
     },
-    services_section: {
-      title: "Soluciones tecnológicas a tu medida.",
-      subtitle:
-        "No solo programamos, construimos herramientas digitales que impulsan tu negocio. Nos especializamos en tecnologías que garantizan rendimiento y control.",
-      text_services_link: "Ver Servicios",
-      list_services: [
-        {
-          Icon: Zap,
-          title: "Aplicaciones Web de Alto Rendimiento",
-          subtitle: "Desarrollo dinámico con Next.js y React.",
-        },
-        {
-          Icon: Rocket,
-          title: "Sitios Web Estáticos Ultra Rápidos",
-          subtitle: "Creación de blogs y portafolios con Astro.",
-        },
-        {
-          Icon: Palette,
-          title: "Diseño Profesional y Responsive",
-          subtitle:
-            "Interfaces modernas adaptadas a cualquier dispositivo con Tailwind CSS.",
-        },
-        {
-          Icon: Database,
-          title: "Gestión de Contenido sin límites",
-          subtitle: "Te damos el control total de tu web con Strapi.",
-        },
+    services: {
+      title: "Una solución para cada necesidad",
+      description: "Tanto si quieres presentar tu negocio como mejorar su forma de trabajar, te ayudamos a encontrar una solución adecuada.",
+      items: [
+        { title: "Sitios web y landing pages", description: "Presenta tu negocio, tus servicios o una oferta con una web clara y adaptable." },
+        { title: "Catálogos y tiendas en línea", description: "Muestra tus productos, recibe consultas o vende en internet." },
+        { title: "Aplicaciones web a medida", description: "Organiza información y procesos con herramientas adaptadas a tu forma de trabajar." },
+        { title: "Alojamiento y soporte", description: "Ponemos tu proyecto en línea y ofrecemos acompañamiento después del lanzamiento, según tus necesidades." },
+      ],
+      action: "Conocer los servicios",
+    },
+    projects: {
+      title: "Conoce nuestro trabajo",
+      description: "Explora proyectos que muestran distintas formas de llevar una idea a la web.",
+      action: "Ver proyectos",
+    },
+    process: {
+      title: "De la idea a la puesta en marcha",
+      description: "Trabajamos contigo para comprender lo que necesitas y definir el alcance del proyecto.",
+      steps: [
+        { title: "Conversamos", description: "Nos cuentas tu idea, tus objetivos y las necesidades de tu negocio." },
+        { title: "Preparamos una propuesta", description: "Definimos una solución y acordamos el alcance antes de comenzar." },
+        { title: "Desarrollamos", description: "Diseñamos y construimos el proyecto manteniendo la comunicación contigo." },
+        { title: "Publicamos", description: "Ponemos el proyecto en línea y acordamos el acompañamiento posterior que necesites." },
       ],
     },
-    projects_section: {
-      title: "Historias de éxito.",
-      subtitle:
-        "La mejor prueba de nuestro trabajo está en los resultados. Explora algunos de nuestros proyectos más recientes.",
-      text_projects_link: "Ver Proyectos",
-      list_projects: [
-        {
-          name: "Xpress Remodeling Services",
-          url: "/projects/p1.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Currículum vitae personalizado",
-          url: "/projects/p2.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Catálogo de Productos",
-          url: "/projects/p3.jpg",
-          techs: ["Nextjs", "react", "tailwindcss"],
-        },
-      ],
+    calculator: {
+      title: "Hazte una idea de la inversión",
+      description: "Cuéntanos qué necesitas y obtén una estimación orientativa. El presupuesto final se prepara después de revisar tu proyecto.",
+      action: "Calcular mi proyecto",
     },
-  },
-  pt: {
-    hero: {
-      title: "Sua ideia, nossa inovação. Criamos o futuro do seu site.",
-      subtitle:
-        "Desenvolvemos soluções digitais ultra-rápidas, escaláveis e com design impecável,  utilizando as tecnologias mais avançadas do mercado.",
-      img_url: "/home/bg-hero.jpg",
-      text_services_link: "Veja Serviços",
-      text_projects_link: "Ver Proyectos",
-    },
-    services_section: {
-      title: "Soluções tecnológicas sob medida.",
-      subtitle:
-        "Não apenas programamos, construímos ferramentas digitais que impulsionam o seu negócio. Somos especialistas em tecnologias que garantem desempenho e controle.",
-      text_services_link: "Veja Serviços",
-      list_services: [
-        {
-          Icon: Zap,
-          title: "Aplicações Web de Alto Desempenho",
-          subtitle: "Desenvolvimento dinâmico com Next.js e React.",
-        },
-        {
-          Icon: Rocket,
-          title: "Sites Web Estáticos Ultra Rápidos",
-          subtitle: "Criação de blogs e portfólios com Astro.",
-        },
-        {
-          Icon: Palette,
-          title: "Design Profissional e Responsivo",
-          subtitle:
-            "Interfaces modernas adaptadas a qualquer dispositivo com Tailwind CSS.",
-        },
-        {
-          Icon: Database,
-          title: "Gestão de Conteúdo sem limites",
-          subtitle: "Damos total controle do seu site com Strapi.",
-        },
-      ],
-    },
-    projects_section: {
-      title: "Histórias de sucesso.",
-      subtitle:
-        "A melhor prova do nosso trabalho está nos resultados. Explore alguns dos nossos projetos mais recentes.",
-      text_projects_link: "Ver Projetos",
-      list_projects: [
-        {
-          name: "Xpress Remodeling Services",
-          url: "/projects/p1.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Currículo personalizado",
-          url: "/projects/p2.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Catálogo de Produtos",
-          url: "/projects/p3.jpg",
-          techs: ["Nextjs", "react", "tailwindcss"],
-        },
-      ],
+    contact: {
+      title: "Hablemos de tu proyecto",
+      description: "Cuéntanos qué quieres crear o mejorar. Te ayudaremos a explorar una solución para tu negocio.",
+      action: "Contactar",
     },
   },
   en: {
     hero: {
-      title: "Your idea, our innovation. We create the future of your website.",
-      subtitle:
-        "We develop ultra fast, scalable digital solutions with impeccable design, using the most advanced technologies in the market.",
-      img_url: "/home/bg-hero.jpg",
-      text_services_link: "View Services",
-      text_projects_link: "View Projects",
+      eyebrow: "Web development for your business",
+      title: "Your business has an idea. Let's bring it to the web.",
+      description: "At Lab BuildTech, we create websites and web applications tailored to your business needs. We'll support you from the first conversation through launch.",
+      contactAction: "Tell us about your project",
+      projectsAction: "View projects",
     },
-    services_section: {
-      title: "Tailored Technological Solutions.",
-      subtitle:
-        "We don't just code, we build digital tools that drive your business. We specialize in technologies that guarantee performance and control.",
-      text_services_link: "View Services",
-      list_services: [
-        {
-          Icon: Zap,
-          title: "High-Performance Web Applications",
-          subtitle: "Dynamic development with Next.js and React.",
-        },
-        {
-          Icon: Rocket,
-          title: "Ultra-Fast Static Websites",
-          subtitle: "Creating blogs and portfolios with Astro.",
-        },
-        {
-          Icon: Palette,
-          title: "Professional and Responsive Design",
-          subtitle:
-            "Modern interfaces adapted to any device with Tailwind CSS.",
-        },
-        {
-          Icon: Database,
-          title: "Unlimited Content Management",
-          subtitle: "We give you full control of your website with Strapi.",
-        },
+    services: {
+      title: "A solution for every need",
+      description: "Whether you want to introduce your business or improve how it works, we'll help you find a suitable solution.",
+      items: [
+        { title: "Websites and landing pages", description: "Present your business, services, or an offer with a clear, responsive website." },
+        { title: "Online catalogs and stores", description: "Showcase your products, receive inquiries, or sell online." },
+        { title: "Custom web applications", description: "Organize information and processes with tools adapted to the way you work." },
+        { title: "Hosting and support", description: "We put your project online and offer support after launch based on your needs." },
+      ],
+      action: "Explore services",
+    },
+    projects: {
+      title: "Explore our work",
+      description: "Explore projects that show different ways to bring an idea to the web.",
+      action: "View projects",
+    },
+    process: {
+      title: "From idea to launch",
+      description: "We work with you to understand your needs and define the scope of your project.",
+      steps: [
+        { title: "Let's talk", description: "Tell us about your idea, your goals, and what your business needs." },
+        { title: "We prepare a proposal", description: "We define a solution and agree on the scope before work begins." },
+        { title: "We build", description: "We design and develop the project while keeping in touch with you." },
+        { title: "We launch", description: "We put your project online and agree on any ongoing support you need." },
       ],
     },
-    projects_section: {
-      title: "Success Stories.",
-      subtitle:
-        "The best proof of our work is in the results. Explore some of our most recent projects.",
-      text_projects_link: "View Projects",
-      list_projects: [
-        {
-          name: "Xpress Remodeling Services",
-          url: "/projects/p1.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Customized Resume",
-          url: "/projects/p2.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Product Catalog",
-          url: "/projects/p3.jpg",
-          techs: ["Nextjs", "react", "tailwindcss"],
-        },
-      ],
+    calculator: {
+      title: "Get an idea of the investment",
+      description: "Tell us what you need and get an indicative estimate. Your final quote will be prepared after we review your project.",
+      action: "Estimate my project",
+    },
+    contact: {
+      title: "Let's talk about your project",
+      description: "Tell us what you want to create or improve. We'll help you explore a solution for your business.",
+      action: "Get in touch",
     },
   },
-  nl: {
-    hero: {
-      title: "Uw idee, onze innovatie. Wij creëren de toekomst van uw website.",
-      subtitle:
-        "Wij ontwikkelen razendsnelle, schaalbare en perfect ontworpen digitale oplossingen met behulp van de meest geavanceerde technologieën op de markt.",
-      img_url: "/home/bg-hero.jpg",
-      text_services_link: "Zie Diensten",
-      text_projects_link: "Zie Projecten",
-    },
-    services_section: {
-      title: "Technologische oplossingen op maat voor u.",
-      subtitle:
-        "Wij programmeren niet alleen; wij bouwen digitale tools die uw bedrijf vooruithelpen. We zijn gespecialiseerd in technologieën die prestaties en controle garanderen.",
-      text_services_link: "Zie Diensten",
-      list_services: [
-        {
-          Icon: Zap,
-          title: "Hoogwaardige webapplicaties",
-          subtitle: "Dynamische ontwikkeling met Next.js en React.",
-        },
-        {
-          Icon: Rocket,
-          title: "Ultrasnelle statische websites",
-          subtitle: "Blogs en portfolio's maken met Astro.",
-        },
-        {
-          Icon: Palette,
-          title: "Professioneel en responsief ontwerp",
-          subtitle:
-            "Moderne interfaces aangepast aan elk apparaat met Tailwind CSS.",
-        },
-        {
-          Icon: Database,
-          title: "Contentbeheer zonder grenzen",
-          subtitle: "Met Strapi krijgt u volledige controle over uw website.",
-        },
-      ],
-    },
-    projects_section: {
-      title: "Succesverhalen.",
-      subtitle:
-        "Het beste bewijs van ons werk zijn de resultaten. Bekijk enkele van onze meest recente projecten.",
-      text_projects_link: "Zie Projecten",
-      list_projects: [
-        {
-          name: "Xpress Remodeling Services",
-          url: "/projects/p1.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Gepersonaliseerde CV",
-          url: "/projects/p2.jpg",
-          techs: ["Nextjs", "react", "tailwindcss", "framer-motion"],
-        },
-        {
-          name: "Productcatalogus",
-          url: "/projects/p3.jpg",
-          techs: ["Nextjs", "react", "tailwindcss"],
-        },
-      ],
-    },
-  },
-};
+} satisfies Record<HomeLocale, HomeContent>;
