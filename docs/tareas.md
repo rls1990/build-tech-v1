@@ -15,7 +15,8 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [x] Establecer el primer contacto de `src/data/users-code.ts` como contacto general.
 - [x] Definir `/es/` y `/en/`: dirigir a la URL del idioma con el código del primer usuario.
 - [ ] Validar el primer usuario y definir el comportamiento de otras URLs incompletas.
-- [ ] Decidir si los segmentos de las páginas se traducirán y establecer la política de códigos y barras finales.
+- [x] Usar `services`, `projects`, `contact` y `calculator` como segmentos en ambos idiomas.
+- [ ] Establecer la política de códigos y barras finales.
 - [x] Registrar la oferta inicial: sitios y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte.
 - [x] Definir el enfoque comercial de alojamiento, soporte y nuevas funcionalidades.
 - [ ] Concretar las condiciones y garantía en cada propuesta comercial.

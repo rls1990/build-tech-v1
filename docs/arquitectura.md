@@ -8,8 +8,9 @@ Usar la forma `/{idioma}/{codigo}/` y conservar ambos segmentos en todos los enl
 - `/es/DEMO1234/services/`: servicios.
 - `/es/DEMO1234/projects/`: proyectos.
 - `/es/DEMO1234/contact/`: contacto.
+- `/es/DEMO1234/calculator/`: calculadora.
 
-Al cambiar de idioma se conserva el código y la página equivalente. Los identificadores de las páginas pueden permanecer iguales entre idiomas para simplificar las rutas; está pendiente decidir si se traducirán. Centralizar la construcción de enlaces para evitar perder el contexto.
+Al cambiar de idioma se conserva el código y la página equivalente. Los segmentos `services`, `projects`, `contact` y `calculator` se usan sin traducir en ambos idiomas; los textos de navegación y el contenido sí se traducen. Centralizar la construcción de enlaces para evitar perder el contexto.
 
 En una compilación estática, `getStaticPaths()` debe enumerar las combinaciones válidas de idiomas y códigos para cada ruta dinámica. Añadir, editar o retirar un promotor requiere una nueva compilación y despliegue. La cantidad de páginas crece con idiomas × promotores × páginas. Un código desconocido o idioma no soportado conduce a la página 404 del alojamiento. Esta página ofrecerá un enlace al inicio con idioma español y el código del primer usuario; no sustituirá automáticamente un código desconocido por otro. Verificar su configuración y respuesta HTTP en el despliegue. No puede resolverse un código arbitrario nuevo en tiempo de solicitud sin incorporar ejecución dinámica o lógica adicional en el cliente.
 

@@ -68,7 +68,7 @@ El contacto debe dirigirse al promotor asociado a la URL. Propuesta: permitir co
 
 ## Implementación propuesta
 
-- Añadir una página bajo `/{idioma}/{codigo}/calculator/` si se mantienen los segmentos en inglés; conservar idioma y código en navegación, cambio de idioma y contacto.
+- Añadir una página bajo `/{idioma}/{codigo}/calculator/`; conservar idioma y código en navegación, cambio de idioma y contacto.
 - La web puede seguir siendo estática: un componente React hidratado solo para la calculadora gestionará las selecciones y el cálculo en el navegador. Los datos de precios publicados serán visibles y su modificación requerirá una nueva compilación y despliegue.
 - Separar textos traducibles, configuración de opciones y reglas de cálculo; validar opciones y datos, y probar combinaciones y exclusiones relevantes. Evitar depender de un servicio de pago o servidor para realizar la estimación.
 - Diseñar para teclado y móvil, con etiquetas claras y resultados anunciados de forma accesible. Mantener una vía de contacto disponible si JavaScript está desactivado.

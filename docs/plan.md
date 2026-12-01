@@ -24,7 +24,7 @@ El seguimiento detallado está en la [lista de tareas](tareas.md).
 ## Decisiones pendientes
 
 - ¿Se mantienen los cuatro idiomas y cuál es el principal?
-- ¿Se traducen los segmentos de ruta? La estructura elegida es de páginas independientes.
+- Definir la política de códigos y barras finales; los segmentos de página acordados son iguales en ambos idiomas.
 - ¿Cómo se comportan las demás URLs incompletas y cómo se asignan y administran los códigos? El primer usuario será el predeterminado y su código se usará en las URL de entrada general.
 - ¿Qué identidad concreta, referencias visuales, servicios y proyectos se quieren mostrar dentro de la dirección elegida?
 - ¿Qué canales de contacto se autorizan y quién revisa sus datos y traducciones?
