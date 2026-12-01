@@ -34,8 +34,10 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 
 ## 2. Diseño y contenido
 
-- [ ] Reunir referencias visuales y seleccionar logotipo e imágenes aprovechables.
-- [ ] Definir paleta, tipografías, espaciado, botones y estados interactivos.
+- [x] Revisar el logo existente y documentar su uso provisional.
+- [ ] Reunir referencias visuales y confirmar logotipo e imágenes aprovechables.
+- [x] Documentar una propuesta inicial de paleta y estructura para Inicio.
+- [ ] Validar y concretar paleta, tipografías, espaciado, botones y estados interactivos.
 - [ ] Diseñar la página de Inicio para móvil y escritorio.
 - [ ] Definir la estructura visual de Servicios, Proyectos y Contacto.
 - [ ] Redactar textos claros para servicios, proceso, proyectos y llamadas a la acción.
