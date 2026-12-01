@@ -16,7 +16,7 @@ El seguimiento detallado está en la [lista de tareas](tareas.md).
 - Cada combinación soportada de idioma y promotor genera las páginas acordadas.
 - Al navegar o cambiar de idioma se conserva el promotor; al cambiar de idioma también se conserva la página equivalente.
 - Todos los puntos de contacto muestran exclusivamente los canales válidos del promotor de la URL; no aparecen campos vacíos ni datos de otra persona.
-- Una URL desconocida recibe una respuesta 404 en el alojamiento elegido; se prueba también la entrada directa a rutas válidas.
+- Una URL desconocida recibe una respuesta 404 en el alojamiento elegido y ofrece un enlace al inicio con el código del primer usuario; se prueba también la entrada directa a rutas válidas.
 - Los textos y atributos de idioma corresponden a la URL; las traducciones y proyectos se revisan antes de publicar.
 - La web funciona en móvil y escritorio, permite navegar con teclado y ofrece alternativas textuales pertinentes.
 - La compilación de producción termina correctamente y no incluye credenciales ni información no destinada a publicación.

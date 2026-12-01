@@ -52,7 +52,8 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Crear utilidades para generar enlaces que conserven idioma y código.
 - [x] Elegir generación estática de rutas y React para la interactividad necesaria.
 - [ ] Generar rutas estáticas para cada combinación válida de idioma y promotor.
-- [ ] Implementar el comportamiento acordado para la raíz y rutas desconocidas.
+- [x] Definir página 404 para códigos desconocidos, con enlace al inicio del usuario predeterminado.
+- [ ] Implementar las redirecciones de entrada y la página 404 con su enlace al inicio.
 
 ## 4. Páginas y componentes
 
