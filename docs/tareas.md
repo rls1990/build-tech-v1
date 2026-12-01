@@ -10,8 +10,9 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [x] Definir público prioritario: pequeños y medianos negocios, sin excluir otras empresas.
 - [ ] Definir la propuesta de valor y verificar disponibilidad del nombre y dominio.
 - [x] Elegir español e inglés como idiomas iniciales.
-- [ ] Confirmar el idioma principal.
-- [ ] Definir qué ocurre en la raíz y en enlaces sin idioma o código.
+- [x] Elegir español como idioma principal.
+- [x] Definir la raíz: español y contacto general de Lab BuildTech, sin promotor.
+- [ ] Definir los datos de contacto generales y el comportamiento de otras URLs incompletas.
 - [ ] Decidir si los segmentos de las páginas se traducirán y establecer la política de códigos y barras finales.
 - [x] Registrar la oferta inicial: sitios y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte.
 - [x] Definir el enfoque comercial de alojamiento, soporte y nuevas funcionalidades.

@@ -13,7 +13,9 @@ Al cambiar de idioma se conserva el código y la página equivalente. Los identi
 
 En una compilación estática, `getStaticPaths()` debe enumerar las combinaciones válidas de idiomas y códigos para cada ruta dinámica. Añadir, editar o retirar un promotor requiere una nueva compilación y despliegue. La cantidad de páginas crece con idiomas × promotores × páginas. Un código desconocido o idioma no soportado conduce a la página 404 del alojamiento; verificar su configuración en el despliegue. No puede resolverse un código arbitrario nuevo en tiempo de solicitud sin incorporar ejecución dinámica o lógica adicional en el cliente.
 
-**Pendiente:** comportamiento de `/` y URLs incompletas, idioma y promotor predeterminados, política de mayúsculas de códigos, barras finales y dominio de producción. No asignar silenciosamente un promotor por defecto sin acordarlo.
+**Entrada general acordada:** la raíz `/` mostrará la web en español con los datos de contacto generales de Lab BuildTech, sin asignar un promotor. Los enlaces con un código válido mostrarán los contactos de ese promotor y conservarán el idioma y código durante la navegación. Los datos de contacto generales concretos están pendientes de definir.
+
+**Pendiente:** comportamiento de otras URLs incompletas, forma técnica de las rutas sin promotor, política de mayúsculas de códigos, barras finales y dominio de producción.
 
 ## Modelo de promotor
 
@@ -23,7 +25,7 @@ El código identifica al promotor para seleccionar datos públicos; no es autent
 
 ## Idiomas y contenido
 
-Los idiomas iniciales serán español (`es`) e inglés (`en`). Los datos heredados también incluyen portugués (`pt`) y neerlandés (`nl`), que se conservan para una posible ampliación y no se generarán como idiomas activos hasta que se decida incorporarlos. El idioma principal queda pendiente de confirmar. Separar textos comunes, contenido de páginas y datos de promotores; tipar los idiomas admitidos y comprobar que las claves requeridas existan en todos ellos. Revisar traducciones humanas: algunos textos heredados presentan errores o mezclas de idiomas. Los enlaces, metadatos y atributos `lang` deben reflejar el idioma activo.
+Los idiomas iniciales serán español (`es`) e inglés (`en`). Los datos heredados también incluyen portugués (`pt`) y neerlandés (`nl`), que se conservan para una posible ampliación y no se generarán como idiomas activos hasta que se decida incorporarlos. El español es el idioma principal. Separar textos comunes, contenido de páginas y datos de promotores; tipar los idiomas admitidos y comprobar que las claves requeridas existan en todos ellos. Revisar traducciones humanas: algunos textos heredados presentan errores o mezclas de idiomas. Los enlaces, metadatos y atributos `lang` deben reflejar el idioma activo.
 
 Los archivos TypeScript existentes son suficientes como punto de partida; evaluar colecciones de contenido solo si facilitan la edición y validación. Evitar instalar dependencias hasta decidir su necesidad.
 
