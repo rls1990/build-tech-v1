@@ -13,9 +13,17 @@ Al cambiar de idioma se conserva el código y la página equivalente. Los identi
 
 En una compilación estática, `getStaticPaths()` debe enumerar las combinaciones válidas de idiomas y códigos para cada ruta dinámica. Añadir, editar o retirar un promotor requiere una nueva compilación y despliegue. La cantidad de páginas crece con idiomas × promotores × páginas. Un código desconocido o idioma no soportado conduce a la página 404 del alojamiento; verificar su configuración en el despliegue. No puede resolverse un código arbitrario nuevo en tiempo de solicitud sin incorporar ejecución dinámica o lógica adicional en el cliente.
 
-**Entrada general acordada:** la raíz `/` mostrará la web en español con los datos de contacto generales de Lab BuildTech, sin asignar un promotor. Los enlaces con un código válido mostrarán los contactos de ese promotor y conservarán el idioma y código durante la navegación. Los datos de contacto generales concretos están pendientes de definir.
+**Entrada general acordada:** la raíz `/` mostrará la web en español con los datos de contacto generales de Lab BuildTech, sin asignar un promotor. Los enlaces con un código válido mostrarán los contactos de ese promotor y conservarán el idioma y código durante la navegación. El contacto general será el primer registro de `src/data/users-code.ts`. Si la lista está vacía o el registro no tiene canales válidos, la compilación debe advertirlo o fallar de forma clara; no seleccionar otro promotor silenciosamente.
 
 **Pendiente:** comportamiento de otras URLs incompletas, forma técnica de las rutas sin promotor, política de mayúsculas de códigos, barras finales y dominio de producción.
+
+## Generación estática e interactividad
+
+La web se publicará como archivos estáticos: Astro generará en compilación las páginas de los idiomas y códigos conocidos con `getStaticPaths()`, incluyendo el contacto correspondiente en cada HTML. Las URL reales se conservarán al navegar; no hace falta un servidor Astro ni React para resolverlas. La raíz utiliza el primer contacto como general, sin asignar un promotor a la visita. Para `/es/` y `/en/` se propone usar también el contacto general y generar rutas propias; esta última decisión aún debe confirmarse.
+
+Astro se encargará del contenido y los enlaces. React, ya instalado, se usará para interacciones que lo requieran, como la calculadora, sin cambiar la generación estática del sitio. Las páginas y los contactos deben funcionar sin JavaScript; la calculadora podrá ofrecer contacto alternativo si está desactivado. Al agregar, quitar o editar promotores o canales será necesario compilar y desplegar nuevamente. La generación de cada combinación incrementa el número de páginas; revisar la escala si aumenta mucho la lista.
+
+El alojamiento debe servir las rutas generadas al acceder directamente o recargar y devolver la página 404 para rutas no generadas. Probar estas condiciones en el proveedor elegido. No publicar campos privados como `key` en el HTML ni en paquetes del navegador; un código de URL es público y no constituye autenticación.
 
 ## Modelo de promotor
 

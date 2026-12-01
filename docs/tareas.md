@@ -12,7 +12,8 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [x] Elegir español e inglés como idiomas iniciales.
 - [x] Elegir español como idioma principal.
 - [x] Definir la raíz: español y contacto general de Lab BuildTech, sin promotor.
-- [ ] Definir los datos de contacto generales y el comportamiento de otras URLs incompletas.
+- [x] Establecer el primer contacto de `src/data/users-code.ts` como contacto general.
+- [ ] Definir el comportamiento de otras URLs incompletas y validar que exista el contacto general.
 - [ ] Decidir si los segmentos de las páginas se traducirán y establecer la política de códigos y barras finales.
 - [x] Registrar la oferta inicial: sitios y landing pages, tiendas y catálogos, aplicaciones de gestión, alojamiento y soporte.
 - [x] Definir el enfoque comercial de alojamiento, soporte y nuevas funcionalidades.
@@ -48,6 +49,7 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [ ] Definir tipos y lista de idiomas soportados.
 - [ ] Validar códigos únicos y canales de contacto; revisar el campo `key` y su exposición antes de publicar.
 - [ ] Crear utilidades para generar enlaces que conserven idioma y código.
+- [x] Elegir generación estática de rutas y React para la interactividad necesaria.
 - [ ] Generar rutas estáticas para cada combinación válida de idioma y promotor.
 - [ ] Implementar el comportamiento acordado para la raíz y rutas desconocidas.
 
