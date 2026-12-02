@@ -6,7 +6,7 @@ Crear una página interactiva que permita al visitante describir de forma sencil
 
 ## Estado actual
 
-`src/data/calculator.ts` contiene textos iniciales en español e inglés, los tipos de proyecto y los nombres de los pasos. Aún no contiene precios, reglas ni lógica de cálculo. La navegación incluye la calculadora como destino previsto; la página todavía no está implementada.
+`src/data/calculator.ts` contiene textos en español e inglés y tipos de proyecto. La página incluye un cuestionario interactivo y un resumen para solicitar una propuesta al promotor; ofrece contacto sin JavaScript. Todavía no hay precios aprobados ni lógica de cálculo de importes, por lo que siempre se ofrece una consulta personalizada.
 
 ## Tipos de proyecto
 

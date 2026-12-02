@@ -62,12 +62,12 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 
 ## 4. Páginas y componentes
 
-- [ ] Crear cabecera, navegación, selector de idioma y pie compartidos.
-- [ ] Construir Inicio con servicios y proyectos destacados.
-- [ ] Construir la página de Servicios.
-- [ ] Construir la página de Proyectos con contenido verificado.
-- [ ] Construir la página de Contacto con los canales disponibles del promotor.
-- [ ] Construir la calculadora y su enlace de contacto con el promotor.
+- [x] Crear cabecera, navegación, selector de idioma y pie compartidos.
+- [x] Construir Inicio con servicios y proyectos destacados.
+- [x] Construir la página de Servicios.
+- [ ] Revisar y verificar el contenido y los enlaces de la página de Proyectos implementada.
+- [x] Construir la página de Contacto con los canales disponibles del promotor.
+- [ ] Completar las tarifas y reglas de cálculo; el cuestionario y la consulta al promotor ya están implementados.
 - [ ] Conectar todas las llamadas a la acción con el contexto correcto.
 - [ ] Incorporar imágenes optimizadas y textos alternativos pertinentes.
 

@@ -42,3 +42,25 @@ export const calculatorContent = {
     contactAction: "Discuss my project",
   },
 } satisfies Record<HomeLocale, CalculatorContent>;
+
+// La calculadora recoge necesidades; los precios se añadirán cuando estén aprobados.
+export const calculatorUI = {
+  es: {
+    eyebrow: "Planifica tu proyecto", notice: "Los precios orientativos están pendientes de definir. Por ahora puedes contarnos tu idea y solicitar una propuesta personalizada.",
+    step: "Paso", of: "de", next: "Continuar", back: "Volver", result: "Ver resumen", restart: "Empezar de nuevo", choose: "Elige una opción para continuar.",
+    size: "¿Qué tamaño tendrá?", sections: ["Hasta 5 secciones o páginas", "Necesito más", "No lo sé todavía"], products: ["Hasta 20 productos", "Más de 20 productos", "No lo sé todavía"],
+    languages: "¿En cuántos idiomas?", languageOptions: ["Un idioma", "Dos idiomas", "Tres o más", "No lo sé todavía"], translation: "¿Quién aportará las traducciones?", translationOptions: ["Yo aporto los textos", "Necesito ayuda", "No lo sé todavía"],
+    updates: "¿Quién actualizará el contenido?", updateOptions: ["Lab BuildTech", "Quiero actualizarlo yo", "No lo sé todavía"], updateHint: "Si quieres actualizarlo tú, necesitaremos una forma de administrar el contenido.",
+    features: "¿Qué necesitas que haga?", featureOptions: ["Recibir consultas por formulario", "Gestionar reservas o citas", "Aceptar pagos en línea", "Gestionar entregas"], unsure: "No estoy seguro", support: "¿Necesitas ayuda con alojamiento y soporte?", supportOptions: ["Sí", "No", "No lo sé todavía"],
+    summary: "Resumen de tu proyecto", noFeatures: "Ninguna seleccionada", quote: "Presupuesto personalizado", development: "Desarrollo inicial: por consultar", recurring: "Alojamiento, soporte y costes de terceros: por consultar", sendEmail: "Consultar por correo", sendWhatsapp: "Consultar por WhatsApp", contact: "Ver canales de contacto", copy: "Copiar resumen", copied: "Resumen copiado", copyFailed: "No se pudo copiar. Selecciona el texto del resumen para copiarlo.", noJs: "Para completar el cuestionario, activa JavaScript. También puedes contactarnos directamente.",
+  },
+  en: {
+    eyebrow: "Plan your project", notice: "Indicative prices are still being defined. For now, tell us about your idea and request a tailored proposal.",
+    step: "Step", of: "of", next: "Continue", back: "Back", result: "View summary", restart: "Start over", choose: "Choose an option to continue.",
+    size: "How large will it be?", sections: ["Up to 5 sections or pages", "I need more", "I don't know yet"], products: ["Up to 20 products", "More than 20 products", "I don't know yet"],
+    languages: "How many languages?", languageOptions: ["One language", "Two languages", "Three or more", "I don't know yet"], translation: "Who will provide the translations?", translationOptions: ["I'll provide the text", "I need help", "I don't know yet"],
+    updates: "Who will update the content?", updateOptions: ["Lab BuildTech", "I want to update it myself", "I don't know yet"], updateHint: "If you want to update it yourself, we will need a way to manage the content.",
+    features: "What should it do?", featureOptions: ["Receive inquiries through a form", "Manage bookings or appointments", "Accept online payments", "Manage deliveries"], unsure: "I'm not sure", support: "Do you need help with hosting and support?", supportOptions: ["Yes", "No", "I don't know yet"],
+    summary: "Your project summary", noFeatures: "None selected", quote: "Tailored proposal", development: "Initial development: price on request", recurring: "Hosting, support, and third-party costs: price on request", sendEmail: "Ask by email", sendWhatsapp: "Ask on WhatsApp", contact: "View contact options", copy: "Copy summary", copied: "Summary copied", copyFailed: "Could not copy. Select the summary text to copy it.", noJs: "Enable JavaScript to complete the questionnaire. You can also contact us directly.",
+  },
+} as const;

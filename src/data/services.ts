@@ -3,6 +3,12 @@ import type { HomeLocale } from "./home";
 interface ServicesContent {
   title: string;
   description: string;
+  eyebrow: string;
+  servicesEyebrow: string;
+  servicesTitle: string;
+  servicesDescription: string;
+  contactEyebrow: string;
+  contactDescription: string;
   items: { id: string; title: string; description: string }[];
   contactTitle: string;
   contactAction: string;
@@ -10,6 +16,12 @@ interface ServicesContent {
 
 export const servicesContent = {
   es: {
+    eyebrow: "Nuestros servicios",
+    servicesEyebrow: "Qué podemos crear",
+    servicesTitle: "Una solución para cada etapa de tu negocio",
+    servicesDescription: "Desde tu presencia en internet hasta herramientas para organizar el trabajo diario, te ayudamos a dar el siguiente paso.",
+    contactEyebrow: "Empecemos",
+    contactDescription: "Cuéntanos tu idea y conversemos sobre la solución que mejor se adapte a tu negocio.",
     title: "Soluciones web para tu negocio",
     description: "Creamos herramientas digitales adaptadas a lo que necesitas, desde una página de presentación hasta una aplicación a medida.",
     items: [
@@ -23,6 +35,12 @@ export const servicesContent = {
     contactAction: "Cuéntanos tu proyecto",
   },
   en: {
+    eyebrow: "Our services",
+    servicesEyebrow: "What we can build",
+    servicesTitle: "A solution for every stage of your business",
+    servicesDescription: "From your online presence to tools that organize everyday work, we help you take the next step.",
+    contactEyebrow: "Let’s get started",
+    contactDescription: "Tell us about your idea and let’s discuss the solution that best fits your business.",
     title: "Web solutions for your business",
     description: "We create digital tools tailored to your needs, from a simple website to a custom application.",
     items: [

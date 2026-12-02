@@ -1,0 +1,25 @@
+---
+import { ArrowUpRight, Code2, ArrowRight } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import { projectsContent, projects_data } from "../data/projects";
+import { pathFor } from "../lib/routes";
+import type { HomeLocale } from "../data/home";
+interface Props { lang: HomeLocale; code: string }
+const { lang, code } = Astro.props;
+const text = projectsContent[lang];
+const projects = projects_data[lang].projects;
+const labels = lang === "es" ? { eyebrow: "Nuestro trabajo", selected: "Proyectos", intro: "Soluciones creadas para necesidades reales.", demo: "Visitar proyecto", code: "Ver código", cta: "¿Tienes una idea en mente?", ctaText: "Hablemos de cómo podemos ayudarte a hacerla realidad." } : { eyebrow: "Our work", selected: "Projects", intro: "Solutions created for real needs.", demo: "Visit project", code: "View code", cta: "Have an idea in mind?", ctaText: "Let's talk about how we can help bring it to life." };
+---
+<main>
+  <ScrollReveal client:load />
+  <section class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] py-16 md:w-[calc(100%-5rem)] md:py-24">
+    <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{labels.eyebrow}</p>
+    <h1 class="my-7 max-w-4xl text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">{text.title}</h1>
+    <p class="max-w-2xl text-base leading-8 text-slate-600">{text.description}</p>
+  </section>
+  <section data-reveal class="bg-[#f3f7f5] py-16 md:py-24"><div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
+    <div class="mb-10"><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{labels.selected}</p><h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">{labels.intro}</h2></div>
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{projects.map((project) => <article class="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-teal-900/10 bg-white"><img class="aspect-[1.45] w-full object-cover object-top" src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, "")}`} alt="" loading="lazy" /><div class="flex flex-1 flex-col p-6"><h3 class="text-xl font-bold tracking-tight">{project.title}</h3><p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{project.resumen}</p><div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-teal-700">{project.urlDemo && <a class="inline-flex items-center gap-1.5 hover:text-teal-900" href={project.urlDemo} target="_blank" rel="noopener noreferrer">{labels.demo}<ArrowUpRight size={16} aria-hidden="true" /></a>}{project.urlGithub && <a class="inline-flex items-center gap-1.5 hover:text-teal-900" href={project.urlGithub} target="_blank" rel="noopener noreferrer"><Code2 size={16} aria-hidden="true" />{labels.code}</a>}</div></div></article>)}</div>
+  </div></section>
+  <section data-reveal class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] py-16 md:w-[calc(100%-5rem)] md:py-24"><div class="flex flex-col items-start justify-between gap-6 rounded-lg bg-[#103b40] p-8 text-white md:flex-row md:items-center md:p-12"><div><h2 class="text-3xl font-bold tracking-tight">{labels.cta}</h2><p class="mt-3 leading-7 text-teal-100">{labels.ctaText}</p></div><a class="inline-flex items-center gap-3 rounded bg-white px-6 py-4 text-sm font-bold text-teal-950 hover:bg-teal-50" href={pathFor(lang, code, "contact")}>{text.contactAction}<ArrowRight size={17} aria-hidden="true" /></a></div></section>
+</main>

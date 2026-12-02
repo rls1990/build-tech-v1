@@ -1,0 +1,19 @@
+---
+import ProjectCalculator from "./ProjectCalculator";
+import { calculatorContent, calculatorUI } from "../data/calculator";
+import { pathFor } from "../lib/routes";
+import type { HomeLocale } from "../data/home";
+interface Props { lang: HomeLocale; code: string; contact: { email?: string; whatsapp?: string } }
+const { lang, code, contact } = Astro.props;
+const text = calculatorContent[lang];
+const ui = calculatorUI[lang];
+const contactHref = pathFor(lang, code, "contact");
+---
+<main>
+  <section class="mx-auto w-[calc(100%-2.5rem)] max-w-[1000px] py-16 md:w-[calc(100%-5rem)] md:py-24">
+    <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{ui.eyebrow}</p>
+    <h1 class="my-7 max-w-3xl text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl">{text.title}</h1>
+    <p class="max-w-2xl text-base leading-8 text-slate-600">{ui.notice}</p>
+    <div class="mt-10"><ProjectCalculator lang={lang} contact={contact} contactHref={contactHref} client:load /><noscript><p class="rounded-lg bg-teal-50 p-6 leading-7 text-slate-700">{ui.noJs} <a class="font-bold text-teal-700 underline" href={contactHref}>{ui.contact}</a></p></noscript></div>
+  </section>
+</main>

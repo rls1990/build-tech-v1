@@ -1,6 +1,10 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import HomePage from "../../../components/HomePage.astro";
+import ServicesPage from "../../../components/ServicesPage.astro";
+import ProjectsPage from "../../../components/ProjectsPage.astro";
+import ContactPage from "../../../components/ContactPage.astro";
+import CalculatorPage from "../../../components/CalculatorPage.astro";
 import LanguageSelector from "../../../components/LanguageSelector";
 import { locales, pagePaths, pathFor, validateUsers } from "../../../lib/routes";
 import { navItems } from "../../../data/navbar-items";
@@ -29,6 +33,6 @@ const labels = contactContent[lang];
     <div class="header-actions"><LanguageSelector lang={lang} links={locales.map((locale) => ({ locale, href: pathFor(locale, code, page), label: locale === "es" ? "Español" : "English" }))} /><a class="header-cta" href={pathFor(lang, code, "contact")}>{lang === "es" ? "Hablemos" : "Let's talk"}</a></div>
     <details class="mobile-menu"><summary aria-label={lang === "es" ? "Abrir menú" : "Open menu"}><span></span><span></span></summary><nav aria-label={lang === "es" ? "Navegación móvil" : "Mobile navigation"}>{navItems.map((item) => <a href={pathFor(lang, code, item.path)} aria-current={page === item.path ? "page" : undefined}>{item.label[lang]}</a>)}</nav></details>
   </div></header>
-  {page === "" ? <HomePage lang={lang} code={code} /> : <main class="wrap placeholder-page"><h1>{content.title}</h1><p>{content.description}</p>{page === "calculator" && <p>{calculatorContent[lang].customQuote}</p>}</main>}
+  {page === "" ? <HomePage lang={lang} code={code} /> : page === "services" ? <ServicesPage lang={lang} code={code} /> : page === "projects" ? <ProjectsPage lang={lang} code={code} /> : page === "calculator" ? <CalculatorPage lang={lang} code={code} contact={contact} /> : <ContactPage lang={lang} code={code} contact={contact} />}
   <footer class="site-footer"><div class="wrap footer-inner"><div><a class="footer-brand" href={pathFor(lang, code)}>Lab BuildTech<span>.</span></a><p>{lang === "es" ? "Ideas que conectan con tu negocio." : "Ideas that connect with your business."}</p></div><div><h2>{labels.channelsTitle}</h2><div class="footer-links">{contact.email && <a href={`mailto:${contact.email}`}>{labels.email}</a>}{contact.phone && <a href={`tel:${contact.phone}`}>{labels.phone}</a>}{contact.whatsapp && <a href={contact.whatsapp}>{labels.whatsapp}</a>}{contact.facebook && <a href={contact.facebook}>{labels.facebook}</a>}</div></div></div><div class="wrap footer-bottom">© {new Date().getFullYear()} Lab BuildTech</div></footer>
 </BaseLayout>

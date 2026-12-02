@@ -1,5 +1,5 @@
 ---
-import { LayoutTemplate, ShoppingBag, PanelsTopLeft, Headset, MessageCircle } from "lucide-react";
+import { LayoutTemplate, ShoppingBag, PanelsTopLeft, Headset, MessageCircle, Sparkles } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 import { homeContent } from "../data/home";
 import { projects_data } from "../data/projects";
@@ -22,11 +22,18 @@ const labels = lang === "es" ? { services: "QUÉ HACEMOS", projects: "TRABAJO SE
       <div class="mt-8 flex flex-wrap items-center gap-6"><a class="inline-flex items-center justify-center rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800" href={pathFor(lang, code, "contact")}>{text.hero.contactAction}</a><a class="inline-flex items-center py-4 text-sm font-bold text-slate-800 hover:text-teal-700" href={pathFor(lang, code, "projects")}>{text.hero.projectsAction}</a></div>
       <div class="mt-9 flex items-center gap-3 text-xs leading-5 text-slate-500 md:mt-14"><div class="grid size-10 place-items-center rounded-full border border-teal-100 [&_img]:w-6"><img src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" /></div><p><strong>Lab BuildTech</strong><br />{labels.partner}</p></div>
     </div>
-    <div class="relative flex h-[310px] flex-col justify-between overflow-hidden rounded-lg bg-[#dcefeb] p-7 text-teal-800 md:h-[460px]" aria-hidden="true">
-      <div class="absolute left-1/2 top-1/2 size-[270px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal-600/30 md:size-[360px]"></div><div class="absolute left-1/2 top-1/2 size-[370px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal-600/20 md:size-[480px]"></div>
-      <div class="relative z-10 flex justify-between text-[10px] font-bold tracking-widest">LAB BUILDTECH <span>✳</span> DIGITAL STUDIO</div>
-      <div class="absolute inset-0 grid place-items-center [&_img]:z-10 [&_img]:w-[44%] [&_img]:drop-shadow-xl"><img src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" /><div class="absolute right-[19%] top-1/4 text-3xl text-teal-600">✳</div></div>
-      <div class="relative z-10 flex justify-between text-[10px] font-bold tracking-wider"><span>{labels.idea}</span><span>EST. FOR IDEAS</span></div>
+    <div class="relative flex h-[310px] flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-[#edf8f6] via-[#e3f2ef] to-[#d5e9ed] p-7 text-teal-900 md:h-[460px]" aria-hidden="true">
+      <div class="absolute left-1/2 top-1/2 size-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-700/20 md:size-[330px]"></div>
+      <div class="absolute left-1/2 top-1/2 size-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal-700/15 md:size-[450px]"></div>
+      <div class="relative z-10 flex items-center justify-between text-[10px] font-bold tracking-widest"><span>LAB BUILDTECH</span><Sparkles size={17} strokeWidth={1.5} className="text-teal-700" /></div>
+      <div class="absolute inset-0 grid place-items-center">
+        <div class="absolute size-[150px] rounded-full bg-white/40 blur-2xl md:size-[220px]"></div>
+        <img class="relative z-10 w-[38%] max-w-[200px] drop-shadow-[0_16px_16px_rgba(15,73,92,0.18)]" src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" />
+        <div class="absolute left-[14%] top-[32%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-sky-700 shadow-lg shadow-teal-900/5 md:size-12"><LayoutTemplate size={21} strokeWidth={1.6} /></div>
+        <div class="absolute bottom-[26%] right-[14%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-teal-700 shadow-lg shadow-teal-900/5 md:size-12"><PanelsTopLeft size={21} strokeWidth={1.6} /></div>
+        <span class="absolute right-[23%] top-[26%] size-2 rounded-full bg-sky-500/70"></span><span class="absolute bottom-[23%] left-[25%] size-1.5 rounded-full bg-teal-600/60"></span>
+      </div>
+      <div class="relative z-10 text-[10px] font-bold tracking-wider">{labels.idea}</div>
     </div>
   </section>
 

@@ -1,0 +1,58 @@
+import { useState } from "react";
+import { calculatorContent, calculatorUI } from "../data/calculator";
+import type { HomeLocale } from "../data/home";
+
+type Contact = { email?: string; whatsapp?: string };
+type Props = { lang: HomeLocale; contact: Contact; contactHref: string };
+const inputClass = "accent-teal-700 size-4 shrink-0";
+const fieldClass = "flex cursor-pointer items-start gap-3 rounded-lg border border-teal-900/10 bg-white p-4 text-sm leading-6 text-slate-700 has-checked:border-teal-600 has-checked:bg-teal-50";
+const buttonClass = "inline-flex items-center justify-center rounded bg-teal-700 px-6 py-3 text-sm font-bold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
+
+export default function ProjectCalculator({ lang, contact, contactHref }: Props) {
+  const text = calculatorContent[lang];
+  const ui = calculatorUI[lang];
+  const [step, setStep] = useState(0);
+  const [type, setType] = useState("");
+  const [size, setSize] = useState("");
+  const [languages, setLanguages] = useState("");
+  const [translation, setTranslation] = useState("");
+  const [updates, setUpdates] = useState("");
+  const [features, setFeatures] = useState<number[]>([]);
+  const [unsure, setUnsure] = useState(false);
+  const [support, setSupport] = useState("");
+  const [error, setError] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
+  const selected = text.types.find(item => item.id === type);
+  const productBased = type === "catalog" || type === "ecommerce";
+  const options = productBased ? ui.products : ui.sections;
+  const needsTranslation = languages === "1" || languages === "2";
+  const featureLabels = features.map(i => ui.featureOptions[i]).join(", ") || (unsure ? ui.unsure : ui.noFeatures);
+  const lines = [`${text.steps.project}: ${selected?.label || ""}`];
+  if (type !== "custom") lines.push(`${ui.size} ${options[Number(size)] ?? ""}`, `${ui.languages} ${ui.languageOptions[Number(languages)] ?? ""}`, ...(needsTranslation ? [`${ui.translation} ${ui.translationOptions[Number(translation)] ?? ""}`] : []), `${ui.updates} ${ui.updateOptions[Number(updates)] ?? ""}`, `${ui.features} ${featureLabels}`, `${ui.support} ${ui.supportOptions[Number(support)] ?? ""}`);
+  const summary = lines.join("\n");
+  const message = `${ui.summary}\n\n${summary}\n\n${text.customQuote}`;
+  const mailto = contact.email ? `mailto:${contact.email}?subject=${encodeURIComponent(ui.summary)}&body=${encodeURIComponent(message)}` : undefined;
+  let whatsapp: string | undefined;
+  try { if (contact.whatsapp) { const url = new URL(contact.whatsapp); if (url.protocol === "https:" && ["wa.me", "api.whatsapp.com"].includes(url.hostname)) { url.searchParams.set("text", message); whatsapp = url.toString(); } } } catch { /* El enlace de contacto sigue disponible en la página de contacto. */ }
+  function changeType(value: string) { if (value !== type) { setType(value); setSize(""); setLanguages(""); setTranslation(""); setUpdates(""); setFeatures([]); setUnsure(false); setSupport(""); } }
+  function next() {
+    const valid = step === 0 ? !!type : step === 1 ? !!size && !!languages && !!updates && (!needsTranslation || !!translation) : !!support;
+    if (!valid) { setError(true); return; }
+    setError(false); setStep(step === 0 && type === "custom" ? 3 : step + 1);
+  }
+  function back() { setError(false); setStep(step === 3 && type === "custom" ? 0 : step - 1); }
+  function reset() { setType(""); setSize(""); setLanguages(""); setTranslation(""); setUpdates(""); setFeatures([]); setUnsure(false); setSupport(""); setError(false); setCopyStatus(""); setStep(0); }
+  function radios(name: string, items: readonly string[], value: string, set: (value: string) => void) { return <div className="mt-4 grid gap-3 sm:grid-cols-2">{items.map((item, i) => <label className={fieldClass} key={item}><input className={inputClass} type="radio" name={name} checked={value === String(i)} onChange={() => set(String(i))} />{item}</label>)}</div>; }
+  return <div className="rounded-xl border border-teal-900/10 bg-white p-5 shadow-sm md:p-10">
+    <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-700">{ui.step} {step + 1} {ui.of} 4</p>
+    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-teal-50" aria-hidden="true"><div className="h-full rounded-full bg-teal-600 transition-[width] motion-reduce:transition-none" style={{ width: `${(step + 1) * 25}%` }} /></div>
+    <div className="mt-8" aria-live="polite">
+      {step === 0 && <fieldset><legend className="text-2xl font-bold tracking-tight">{text.steps.project}</legend><div className="mt-5 grid gap-3 sm:grid-cols-2">{text.types.map(item => <label className={fieldClass} key={item.id}><input type="radio" name="type" className={inputClass} checked={type === item.id} onChange={() => changeType(item.id)} /><span><strong className="block text-[#102b3a]">{item.label}</strong><span className="mt-1 block text-slate-600">{item.description}</span></span></label>)}</div></fieldset>}
+      {step === 1 && <div className="space-y-8"><fieldset><legend className="text-xl font-bold">{ui.size}</legend>{radios("size", options, size, setSize)}</fieldset><fieldset><legend className="text-xl font-bold">{ui.languages}</legend>{radios("languages", ui.languageOptions, languages, value => { setLanguages(value); setTranslation(""); })}</fieldset>{needsTranslation && <fieldset><legend className="text-xl font-bold">{ui.translation}</legend>{radios("translation", ui.translationOptions, translation, setTranslation)}</fieldset>}<fieldset><legend className="text-xl font-bold">{ui.updates}</legend><p className="mt-2 text-sm text-slate-600">{ui.updateHint}</p>{radios("updates", ui.updateOptions, updates, setUpdates)}</fieldset></div>}
+      {step === 2 && <div className="space-y-8"><fieldset><legend className="text-xl font-bold">{ui.features}</legend><div className="mt-4 grid gap-3 sm:grid-cols-2">{ui.featureOptions.map((item, i) => (i < 2 || type === "ecommerce") && <label key={item} className={fieldClass}><input className={inputClass} type="checkbox" checked={features.includes(i)} onChange={e => { setUnsure(false); setFeatures(e.target.checked ? [...features, i] : features.filter(n => n !== i)); }} />{item}</label>)}<label className={fieldClass}><input className={inputClass} type="checkbox" checked={unsure} onChange={e => { setUnsure(e.target.checked); setFeatures([]); }} />{ui.unsure}</label></div></fieldset><fieldset><legend className="text-xl font-bold">{ui.support}</legend>{radios("support", ui.supportOptions, support, setSupport)}</fieldset></div>}
+      {step === 3 && <div><h2 className="text-2xl font-bold tracking-tight">{ui.quote}</h2><p className="mt-3 leading-7 text-slate-600">{text.customQuote}</p><div className="mt-6 rounded-lg bg-[#f3f7f5] p-5"><h3 className="font-bold">{ui.summary}</h3><p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-700">{summary}</p></div><p className="mt-5 text-sm leading-7 text-slate-600">{ui.development}<br />{ui.recurring}<br />{text.estimateDisclaimer}</p><div className="mt-6 flex flex-wrap gap-3">{mailto && <a className={buttonClass} href={mailto}>{ui.sendEmail}</a>}{whatsapp && <a className={buttonClass} href={whatsapp} target="_blank" rel="noopener noreferrer">{ui.sendWhatsapp}</a>}<a className="inline-flex items-center rounded border border-teal-700 px-5 py-3 text-sm font-bold text-teal-700 hover:bg-teal-50" href={contactHref}>{ui.contact}</a><button type="button" className="inline-flex items-center rounded border border-teal-700 px-5 py-3 text-sm font-bold text-teal-700 hover:bg-teal-50" onClick={async () => { try { await navigator.clipboard.writeText(summary); setCopyStatus(ui.copied); } catch { setCopyStatus(ui.copyFailed); } }}>{ui.copy}</button></div><p className="mt-2 text-sm text-teal-700" role="status">{copyStatus}</p></div>}
+    </div>
+    {error && <p className="mt-5 text-sm font-medium text-red-700" role="alert">{ui.choose}</p>}
+    <div className="mt-8 flex flex-wrap gap-3">{step > 0 && <button type="button" onClick={back} className="rounded border border-slate-300 px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50">{ui.back}</button>}{step < 3 ? <button type="button" onClick={next} className={buttonClass}>{step === 2 ? ui.result : ui.next}</button> : <button type="button" onClick={reset} className="rounded border border-slate-300 px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50">{ui.restart}</button>}</div>
+  </div>;
+}
