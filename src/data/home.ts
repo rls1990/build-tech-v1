@@ -29,7 +29,7 @@ export const homeContent = {
   es: {
     hero: {
       eyebrow: "Desarrollo web para tu negocio",
-      title: "Tu negocio tiene una idea. Hagámosla realidad en la web.",
+      title: "Tu idea merece una gran web.",
       description: "En Lab BuildTech creamos sitios y aplicaciones web adaptados a las necesidades de tu negocio. Te acompañamos desde la primera conversación hasta la puesta en marcha.",
       contactAction: "Cuéntanos tu proyecto",
       projectsAction: "Ver proyectos",
@@ -74,7 +74,7 @@ export const homeContent = {
   en: {
     hero: {
       eyebrow: "Web development for your business",
-      title: "Your business has an idea. Let's bring it to the web.",
+      title: "Your idea deserves a great website.",
       description: "At Lab BuildTech, we create websites and web applications tailored to your business needs. We'll support you from the first conversation through launch.",
       contactAction: "Tell us about your project",
       projectsAction: "View projects",
