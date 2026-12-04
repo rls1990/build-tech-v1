@@ -1,0 +1,87 @@
+---
+/** Cubos CSS con seis caras; no necesita JavaScript ni librerías 3D. */
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+const cubes = ["rear", "left", "right", "front", "top"];
+const faces = ["front", "back", "right", "left", "top", "bottom"];
+---
+
+<div class:list={["logo-3d", className]} aria-hidden="true">
+  <div class="logo-3d__scene">
+    {cubes.map((cube) => (
+      <div class:list={["logo-3d__cube", `logo-3d__cube--${cube}`]}>
+        {faces.map((face) => <div class:list={["logo-3d__face", `logo-3d__face--${face}`]} />)}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .logo-3d {
+    --size: clamp(30px, 5vw, 58px);
+    --half: calc(var(--size) / 2);
+    position: relative;
+    z-index: 10;
+    width: 38%;
+    max-width: 200px;
+    aspect-ratio: 1;
+    perspective: 900px;
+  }
+
+  .logo-3d__scene {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(-30deg) rotateY(-45deg);
+  }
+
+  .logo-3d__cube {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--size);
+    height: var(--size);
+    transform-style: preserve-3d;
+    transform: translate3d(calc(-50% + var(--x)), calc(-50% + var(--y)), var(--z));
+    --top-color: #087bb3;
+    --front-color: #0575aa;
+    --side-color: #00638f;
+  }
+
+  /* Una base de cuatro cubos y el cubo superior forman la marca. */
+  .logo-3d__cube--rear { --x: calc(-1 * var(--half)); --y: var(--half); --z: calc(-1 * var(--half)); }
+  .logo-3d__cube--left { --x: calc(-1 * var(--half)); --y: var(--half); --z: var(--half); }
+  .logo-3d__cube--right { --x: var(--half); --y: var(--half); --z: calc(-1 * var(--half)); }
+  .logo-3d__cube--front { --x: var(--half); --y: var(--half); --z: var(--half); }
+  .logo-3d__cube--top { --x: calc(-1 * var(--half)); --y: calc(-1 * var(--half)); --z: calc(-1 * var(--half)); }
+
+  .logo-3d__cube--front,
+  .logo-3d__cube--top {
+    --top-color: #c9d1d5;
+    --front-color: #35a9e0;
+    --side-color: #50606a;
+  }
+
+  .logo-3d__face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+  }
+  .logo-3d__face--front { background: var(--front-color); transform: translateZ(var(--half)); }
+  .logo-3d__face--back { background: var(--front-color); transform: rotateY(180deg) translateZ(var(--half)); }
+  .logo-3d__face--right { background: var(--side-color); transform: rotateY(90deg) translateZ(var(--half)); }
+  .logo-3d__face--left { background: var(--side-color); transform: rotateY(-90deg) translateZ(var(--half)); }
+  .logo-3d__face--top { background: var(--top-color); transform: rotateX(90deg) translateZ(var(--half)); }
+  .logo-3d__face--bottom { background: var(--top-color); transform: rotateX(-90deg) translateZ(var(--half)); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-3d__scene { animation: logo-rotate 12s linear infinite; }
+  }
+
+  @keyframes logo-rotate {
+    from { transform: rotateX(-30deg) rotateY(-45deg); }
+    to { transform: rotateX(-30deg) rotateY(315deg); }
+  }
+</style>

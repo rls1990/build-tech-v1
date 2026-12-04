@@ -1,55 +1,295 @@
 ---
-import { LayoutTemplate, ShoppingBag, PanelsTopLeft, Headset, MessageCircle, Sparkles } from "lucide-react";
+import {
+  LayoutTemplate,
+  ShoppingBag,
+  PanelsTopLeft,
+  Headset,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 import { homeContent } from "../data/home";
 import { projects_data } from "../data/projects";
 import { pathFor } from "../lib/routes";
 import type { HomeLocale } from "../data/home";
-interface Props { lang: HomeLocale; code: string }
+import Logo3d from "./Logo3D.astro";
+interface Props {
+  lang: HomeLocale;
+  code: string;
+}
 const { lang, code } = Astro.props;
 const text = homeContent[lang];
 const projects = projects_data[lang].projects.slice(0, 3);
-const serviceIcons = [LayoutTemplate, ShoppingBag, PanelsTopLeft, Headset, MessageCircle];
-const labels = lang === "es" ? { services: "QUÉ HACEMOS", projects: "TRABAJO SELECCIONADO", process: "CÓMO TRABAJAMOS", next: "TU PRÓXIMO PASO", view: "Ver proyecto", idea: "Buenas ideas, mejor construidas.", partner: "Tu equipo digital", caption: "Diseño y desarrollo para ideas que avanzan." } : { services: "WHAT WE DO", projects: "SELECTED WORK", process: "HOW WE WORK", next: "YOUR NEXT STEP", view: "View project", idea: "Good ideas, thoughtfully built.", partner: "Your digital team", caption: "Design and development for ideas moving forward." };
+const serviceIcons = [
+  LayoutTemplate,
+  ShoppingBag,
+  PanelsTopLeft,
+  Headset,
+  MessageCircle,
+];
+const labels =
+  lang === "es"
+    ? {
+        services: "QUÉ HACEMOS",
+        projects: "TRABAJO SELECCIONADO",
+        process: "CÓMO TRABAJAMOS",
+        next: "TU PRÓXIMO PASO",
+        view: "Ver proyecto",
+        idea: "Buenas ideas, mejor construidas.",
+        partner: "Tu equipo digital",
+        caption: "Diseño y desarrollo para ideas que avanzan.",
+      }
+    : {
+        services: "WHAT WE DO",
+        projects: "SELECTED WORK",
+        process: "HOW WE WORK",
+        next: "YOUR NEXT STEP",
+        view: "View project",
+        idea: "Good ideas, thoughtfully built.",
+        partner: "Your digital team",
+        caption: "Design and development for ideas moving forward.",
+      };
 ---
+
 <main>
   <ScrollReveal client:load />
   <section class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] items-center gap-10 py-16 md:w-[calc(100%-5rem)] md:grid-cols-2 md:gap-[8%] md:py-24">
     <div class="min-w-0">
-      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700"><span class="size-2 rounded-full bg-teal-600"></span>{text.hero.eyebrow}</p>
-      <h1 class="my-7 text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">{text.hero.title}</h1>
-      <p class="max-w-lg text-base leading-8 text-slate-600">{text.hero.description}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-6"><a class="inline-flex items-center justify-center rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800" href={pathFor(lang, code, "contact")}>{text.hero.contactAction}</a><a class="inline-flex items-center py-4 text-sm font-bold text-slate-800 hover:text-teal-700" href={pathFor(lang, code, "projects")}>{text.hero.projectsAction}</a></div>
-      <div class="mt-9 flex items-center gap-3 text-xs leading-5 text-slate-500 md:mt-14"><div class="grid size-10 place-items-center rounded-full border border-teal-100 [&_img]:w-6"><img src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" /></div><p><strong>Lab BuildTech</strong><br />{labels.partner}</p></div>
+      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
+        <span class="size-2 rounded-full bg-teal-600"></span>
+        {text.hero.eyebrow}
+      </p>
+      <h1 class="my-7 text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">
+        {text.hero.title}
+      </h1>
+      <p class="max-w-lg text-base leading-8 text-slate-600">
+        {text.hero.description}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-6">
+        <a
+          class="inline-flex items-center justify-center rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800"
+          href={pathFor(lang, code, "contact")}
+        >
+          {text.hero.contactAction}
+        </a>
+        <a
+          class="inline-flex items-center py-4 text-sm font-bold text-slate-800 hover:text-teal-700"
+          href={pathFor(lang, code, "projects")}
+        >
+          {text.hero.projectsAction}
+        </a>
+      </div>
+      <div class="mt-9 flex items-center gap-3 text-xs leading-5 text-slate-500 md:mt-14">
+        <div class="grid size-10 place-items-center rounded-full border border-teal-100 [&_img]:w-6">
+          <img src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" />
+        </div>
+        <p>
+          <strong>Lab BuildTech</strong>
+          <br />
+          {labels.partner}
+        </p>
+      </div>
     </div>
-    <div class="relative flex h-[310px] flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-[#edf8f6] via-[#e3f2ef] to-[#d5e9ed] p-7 text-teal-900 md:h-[460px]" aria-hidden="true">
+    <div
+      class="relative flex h-[310px] flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-[#edf8f6] via-[#e3f2ef] to-[#d5e9ed] p-7 text-teal-900 md:h-[460px]"
+      aria-hidden="true"
+    >
       <div class="absolute left-1/2 top-1/2 size-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-700/20 md:size-[330px]"></div>
       <div class="absolute left-1/2 top-1/2 size-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal-700/15 md:size-[450px]"></div>
-      <div class="relative z-10 flex items-center justify-between text-[10px] font-bold tracking-widest"><span>LAB BUILDTECH</span><Sparkles size={17} strokeWidth={1.5} className="text-teal-700" /></div>
+      <div class="relative z-10 flex items-center justify-between text-[10px] font-bold tracking-widest">
+        <span>LAB BUILDTECH</span>
+        <Sparkles size={17} strokeWidth={1.5} className="text-teal-700" />
+      </div>
       <div class="absolute inset-0 grid place-items-center">
         <div class="absolute size-[150px] rounded-full bg-white/40 blur-2xl md:size-[220px]"></div>
-        <img class="relative z-10 w-[38%] max-w-[200px] drop-shadow-[0_16px_16px_rgba(15,73,92,0.18)]" src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" />
-        <div class="absolute left-[14%] top-[32%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-sky-700 shadow-lg shadow-teal-900/5 md:size-12"><LayoutTemplate size={21} strokeWidth={1.6} /></div>
-        <div class="absolute bottom-[26%] right-[14%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-teal-700 shadow-lg shadow-teal-900/5 md:size-12"><PanelsTopLeft size={21} strokeWidth={1.6} /></div>
-        <span class="absolute right-[23%] top-[26%] size-2 rounded-full bg-sky-500/70"></span><span class="absolute bottom-[23%] left-[25%] size-1.5 rounded-full bg-teal-600/60"></span>
+        <!-- <img
+          class="relative z-10 w-[38%] max-w-[200px] drop-shadow-[0_16px_16px_rgba(15,73,92,0.18)]"
+          src={`${import.meta.env.BASE_URL}global/logo.png`}
+          alt=""
+        /> -->
+        <Logo3d />
+        <div class="absolute left-[14%] top-[32%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-sky-700 shadow-lg shadow-teal-900/5 md:size-12">
+          <LayoutTemplate size={21} strokeWidth={1.6} />
+        </div>
+        <div class="absolute bottom-[26%] right-[14%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-teal-700 shadow-lg shadow-teal-900/5 md:size-12">
+          <PanelsTopLeft size={21} strokeWidth={1.6} />
+        </div>
+        <span class="absolute right-[23%] top-[26%] size-2 rounded-full bg-sky-500/70"></span>
+        <span class="absolute bottom-[23%] left-[25%] size-1.5 rounded-full bg-teal-600/60"></span>
       </div>
-      <div class="relative z-10 text-[10px] font-bold tracking-wider">{labels.idea}</div>
+      <div class="relative z-10 text-[10px] font-bold tracking-wider">
+        {labels.idea}
+      </div>
     </div>
   </section>
 
-  <section data-reveal class="bg-white py-20 md:py-28" id="services"><div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
-    <div class="mb-10 grid items-end gap-5 md:mb-14 md:grid-cols-2 md:gap-[16%] [&_h2]:mt-4 [&_h2]:max-w-lg [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight md:[&_h2]:text-5xl [&_p:not(.overline)]:max-w-md [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-slate-600"><div><p class="text-xs font-bold tracking-[0.16em] text-teal-700">{labels.services}</p><h2>{text.services.title}</h2></div><p>{text.services.description}</p></div>
-    <div class="grid border-y border-teal-900/10 md:grid-cols-2 lg:grid-cols-4">{text.services.items.map((item, i) => <article class="border-b border-teal-900/10 py-7 last:border-0 md:px-5 lg:border-b-0 lg:border-r lg:first:pl-0 lg:last:border-0 [&_h3]:mb-2 [&_h3]:mt-5 [&_h3]:font-bold [&_p]:text-sm [&_p]:leading-6 [&_p]:text-slate-600"><div class="grid size-11 place-items-center rounded-md bg-teal-50 text-2xl text-teal-700" aria-hidden="true">{(() => { const Icon = serviceIcons[i]; return <Icon size={22} strokeWidth={1.7} aria-hidden="true" />; })()}</div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
-    <a class="mt-7 inline-block text-sm font-bold text-teal-700 hover:text-teal-900" href={pathFor(lang, code, "services")}>{text.services.action}</a>
-  </div></section>
+  <section data-reveal class="bg-white py-20 md:py-28" id="services">
+    <div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
+      <div class="mb-10 grid items-end gap-5 md:mb-14 md:grid-cols-2 md:gap-[16%] [&_h2]:mt-4 [&_h2]:max-w-lg [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight md:[&_h2]:text-5xl [&_p:not(.overline)]:max-w-md [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-slate-600">
+        <div>
+          <p class="text-xs font-bold tracking-[0.16em] text-teal-700">
+            {labels.services}
+          </p>
+          <h2>{text.services.title}</h2>
+        </div>
+        <p>{text.services.description}</p>
+      </div>
+      <div class="grid border-y border-teal-900/10 md:grid-cols-2 lg:grid-cols-4">
+        {text.services.items.map((item, i) => (
+          <article class="border-b border-teal-900/10 py-7 last:border-0 md:px-5 lg:border-b-0 lg:border-r lg:first:pl-0 lg:last:border-0 [&_h3]:mb-2 [&_h3]:mt-5 [&_h3]:font-bold [&_p]:text-sm [&_p]:leading-6 [&_p]:text-slate-600">
+            <div
+              class="grid size-11 place-items-center rounded-md bg-teal-50 text-2xl text-teal-700"
+              aria-hidden="true"
+            >
+              {(() => {
+                const Icon = serviceIcons[i];
+                return <Icon size={22} strokeWidth={1.7} aria-hidden="true" />;
+              })()}
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+      <a
+        class="mt-7 inline-block text-sm font-bold text-teal-700 hover:text-teal-900"
+        href={pathFor(lang, code, "services")}
+      >
+        {text.services.action}
+      </a>
+    </div>
+  </section>
 
-  <section data-reveal class="bg-[#f3f7f5] py-20 md:py-28"><div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
-    <div class="mb-10 grid items-end gap-5 md:mb-14 md:grid-cols-2 md:gap-[16%] [&_h2]:mt-4 [&_h2]:max-w-lg [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight md:[&_h2]:text-5xl [&_p:not(.overline)]:max-w-md [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-slate-600"><div><p class="text-xs font-bold tracking-[0.16em] text-teal-700">{labels.projects}</p><h2>{text.projects.title}</h2></div><div><p>{text.projects.description}</p><a class="mt-7 inline-block text-sm font-bold text-teal-700 hover:text-teal-900" href={pathFor(lang, code, "projects")}>{text.projects.action}</a></div></div>
-    <div class="grid gap-8 md:grid-cols-3 md:gap-5">{projects.map((project) => <article class="min-w-0"><a class="group block aspect-[1.35] overflow-hidden rounded bg-teal-50" href={pathFor(lang, code, "projects")}><img src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, "")}`} class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" alt={project.title} loading="lazy" /></a><div class="mt-5 flex items-end justify-between gap-3 [&_p]:text-xs [&_p]:uppercase [&_p]:tracking-wider [&_p]:text-slate-500 [&_h3]:mt-2 [&_h3]:font-bold [&_a]:shrink-0 [&_a]:text-xs [&_a]:font-bold [&_a]:text-teal-700"><div><p>{project.tecnologies.slice(0, 2).join(" / ")}</p><h3>{project.title}</h3></div><a href={pathFor(lang, code, "projects")} aria-label={`${labels.view}: ${project.title}`}>{labels.view}</a></div></article>)}</div>
-  </div></section>
+  <section data-reveal class="bg-[#f3f7f5] py-20 md:py-28">
+    <div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
+      <div class="mb-10 grid items-end gap-5 md:mb-14 md:grid-cols-2 md:gap-[16%] [&_h2]:mt-4 [&_h2]:max-w-lg [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight md:[&_h2]:text-5xl [&_p:not(.overline)]:max-w-md [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-slate-600">
+        <div>
+          <p class="text-xs font-bold tracking-[0.16em] text-teal-700">
+            {labels.projects}
+          </p>
+          <h2>{text.projects.title}</h2>
+        </div>
+        <div>
+          <p>{text.projects.description}</p>
+          <a
+            class="mt-7 inline-block text-sm font-bold text-teal-700 hover:text-teal-900"
+            href={pathFor(lang, code, "projects")}
+          >
+            {text.projects.action}
+          </a>
+        </div>
+      </div>
+      <div class="grid gap-8 md:grid-cols-3 md:gap-5">
+        {projects.map((project) => (
+          <article class="min-w-0">
+            <a
+              class="group block aspect-[1.35] overflow-hidden rounded bg-teal-50"
+              href={pathFor(lang, code, "projects")}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, "")}`}
+                class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                alt={project.title}
+                loading="lazy"
+              />
+            </a>
+            <div class="mt-5 flex items-end justify-between gap-3 [&_p]:text-xs [&_p]:uppercase [&_p]:tracking-wider [&_p]:text-slate-500 [&_h3]:mt-2 [&_h3]:font-bold [&_a]:shrink-0 [&_a]:text-xs [&_a]:font-bold [&_a]:text-teal-700">
+              <div>
+                <p>{project.tecnologies.slice(0, 2).join(" / ")}</p>
+                <h3>{project.title}</h3>
+              </div>
+              <a
+                href={pathFor(lang, code, "projects")}
+                aria-label={`${labels.view}: ${project.title}`}
+              >
+                {labels.view}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <section data-reveal class="bg-white py-20 md:py-28"><div class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] gap-8 md:w-[calc(100%-5rem)] md:grid-cols-2 md:gap-[14%] [&_h2]:mt-4 [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight md:[&_h2]:text-5xl"><div><p class="text-xs font-bold tracking-[0.16em] text-teal-700">{labels.process}</p><h2>{text.process.title}</h2><p class="mt-6 max-w-md text-base leading-7 text-slate-600">{text.process.description}</p></div><div class="divide-y divide-teal-900/10 [&_article]:flex [&_article]:gap-5 [&_article]:py-6 [&_article:first-child]:pt-0 [&_h3]:font-bold [&_p]:mt-2 [&_p]:text-sm [&_p]:leading-6 [&_p]:text-slate-600">{text.process.steps.map((step) => <article><span class="mt-1 size-3 shrink-0 rounded-full border-[3px] border-teal-200 bg-teal-700" aria-hidden="true"></span><div><h3>{step.title}</h3><p>{step.description}</p></div></article>)}</div></div></section>
+  <section data-reveal class="bg-white py-20 md:py-28">
+    <div class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] gap-8 md:w-[calc(100%-5rem)] md:grid-cols-2 md:gap-[14%] [&_h2]:mt-4 [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight md:[&_h2]:text-5xl">
+      <div>
+        <p class="text-xs font-bold tracking-[0.16em] text-teal-700">
+          {labels.process}
+        </p>
+        <h2>{text.process.title}</h2>
+        <p class="mt-6 max-w-md text-base leading-7 text-slate-600">
+          {text.process.description}
+        </p>
+      </div>
+      <div class="divide-y divide-teal-900/10 [&_article]:flex [&_article]:gap-5 [&_article]:py-6 [&_article:first-child]:pt-0 [&_h3]:font-bold [&_p]:mt-2 [&_p]:text-sm [&_p]:leading-6 [&_p]:text-slate-600">
+        {text.process.steps.map((step) => (
+          <article>
+            <span
+              class="mt-1 size-3 shrink-0 rounded-full border-[3px] border-teal-200 bg-teal-700"
+              aria-hidden="true"
+            ></span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <section data-reveal class="bg-[#e3f1ed] py-16"><div class="mx-auto flex w-[calc(100%-2.5rem)] max-w-[1200px] flex-col items-start justify-between gap-8 md:w-[calc(100%-5rem)] md:flex-row md:items-center [&_h2]:my-4 [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:tracking-tight [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-slate-600"><div><p class="text-xs font-bold tracking-[0.16em] text-teal-700">{lang === "es" ? "PLANIFICA TU INVERSIÓN" : "PLAN YOUR INVESTMENT"}</p><h2>{text.calculator.title}</h2><p>{lang === "es" ? "Cuéntanos qué necesitas y prepararemos una propuesta adaptada a tu proyecto." : "Tell us what you need and we'll prepare a proposal tailored to your project."}</p></div><a class="inline-flex items-center justify-center rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800" href={pathFor(lang, code, "contact")}>{text.contact.action}</a></div></section>
-  <section data-reveal class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]"><div class="my-16 grid overflow-hidden rounded-lg bg-[#103b40] px-7 py-10 text-white md:my-24 md:grid-cols-2 md:px-16 md:py-14 [&_h2]:my-5 [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight [&_p:not(.overline)]:max-w-md [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-teal-100"><div><p class="text-xs font-bold tracking-[0.16em] text-teal-700">{labels.next}</p><h2>{text.contact.title}</h2><p>{text.contact.description}</p><a class="mt-6 inline-flex rounded bg-white px-6 py-4 text-sm font-bold text-teal-950 transition-colors hover:bg-teal-50" href={pathFor(lang, code, "contact")}>{text.contact.action}</a></div><div class="hidden flex-col items-center justify-center border-l border-white/20 md:flex [&_span]:text-8xl [&_span]:text-teal-300" aria-hidden="true"><MessageCircle size={96} strokeWidth={1.3} className="text-teal-300" aria-hidden="true" /><p>{labels.caption}</p></div></div></section>
+  <section data-reveal class="bg-[#e3f1ed] py-16">
+    <div class="mx-auto flex w-[calc(100%-2.5rem)] max-w-[1200px] flex-col items-start justify-between gap-8 md:w-[calc(100%-5rem)] md:flex-row md:items-center [&_h2]:my-4 [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:tracking-tight [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-slate-600">
+      <div>
+        <p class="text-xs font-bold tracking-[0.16em] text-teal-700">
+          {lang === "es" ? "PLANIFICA TU INVERSIÓN" : "PLAN YOUR INVESTMENT"}
+        </p>
+        <h2>{text.calculator.title}</h2>
+        <p>
+          {lang === "es"
+            ? "Cuéntanos qué necesitas y prepararemos una propuesta adaptada a tu proyecto."
+            : "Tell us what you need and we'll prepare a proposal tailored to your project."}
+        </p>
+      </div>
+      <a
+        class="inline-flex items-center justify-center rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800"
+        href={pathFor(lang, code, "contact")}
+      >
+        {text.contact.action}
+      </a>
+    </div>
+  </section>
+  <section
+    data-reveal
+    class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]"
+  >
+    <div class="my-16 grid overflow-hidden rounded-lg bg-[#103b40] px-7 py-10 text-white md:my-24 md:grid-cols-2 md:px-16 md:py-14 [&_h2]:my-5 [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:tracking-tight [&_p:not(.overline)]:max-w-md [&_p:not(.overline)]:text-base [&_p:not(.overline)]:leading-7 [&_p:not(.overline)]:text-teal-100">
+      <div>
+        <p class="text-xs font-bold tracking-[0.16em] text-teal-700">
+          {labels.next}
+        </p>
+        <h2>{text.contact.title}</h2>
+        <p>{text.contact.description}</p>
+        <a
+          class="mt-6 inline-flex rounded bg-white px-6 py-4 text-sm font-bold text-teal-950 transition-colors hover:bg-teal-50"
+          href={pathFor(lang, code, "contact")}
+        >
+          {text.contact.action}
+        </a>
+      </div>
+      <div
+        class="hidden flex-col items-center justify-center border-l border-white/20 md:flex [&_span]:text-8xl [&_span]:text-teal-300"
+        aria-hidden="true"
+      >
+        <MessageCircle
+          size={96}
+          strokeWidth={1.3}
+          className="text-teal-300"
+          aria-hidden="true"
+        />
+        <p>{labels.caption}</p>
+      </div>
+    </div>
+  </section>
 </main>
