@@ -1,22 +1,48 @@
 ---
-import { ArrowRight, Globe, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Globe, Lightbulb, Mail, MessageCircle, Phone, Target } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import Particles from "./Particles.astro";
 import { contactContent } from "../data/contacts";
 import { pathFor } from "../lib/routes";
 import type { HomeLocale } from "../data/home";
 interface Props { lang: HomeLocale; code: string; contact: { email?: string; phone?: string; whatsapp?: string; facebook?: string } }
 const { lang, code, contact } = Astro.props;
 const text = contactContent[lang];
-const labels = lang === "es" ? { eyebrow: "Contacto", intro: "Estamos aquí para escucharte", note: "Elige el canal que prefieras y cuéntanos un poco sobre tu idea. Te ayudaremos a encontrar el siguiente paso.", email: "Escríbenos por correo", phone: "Llámanos", whatsapp: "Envíanos un mensaje", facebook: "Visita nuestra página", other: "¿Buscas inspiración?" } : { eyebrow: "Contact", intro: "We're here to listen", note: "Choose the channel you prefer and tell us a little about your idea. We'll help you find the next step.", email: "Send us an email", phone: "Give us a call", whatsapp: "Send us a message", facebook: "Visit our page", other: "Looking for inspiration?" };
+const preparationIcons = [Building2, Lightbulb, Target];
 const channels = [
   contact.email && { title: text.email, detail: contact.email, href: `mailto:${contact.email}`, Icon: Mail, external: false },
   contact.phone && { title: text.phone, detail: contact.phone, href: `tel:${contact.phone}`, Icon: Phone, external: false },
-  contact.whatsapp && { title: text.whatsapp, detail: labels.whatsapp, href: contact.whatsapp, Icon: MessageCircle, external: true },
-  contact.facebook && { title: text.facebook, detail: labels.facebook, href: contact.facebook, Icon: Globe, external: true },
+  contact.whatsapp && { title: text.whatsapp, detail: text.whatsappDetail, href: contact.whatsapp, Icon: MessageCircle, external: true },
+  contact.facebook && { title: text.facebook, detail: text.facebookDetail, href: contact.facebook, Icon: Globe, external: true },
 ].filter(Boolean);
 ---
 <main>
-  <section class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] gap-12 py-16 md:w-[calc(100%-5rem)] md:grid-cols-2 md:gap-16 md:py-24">
-    <div><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{labels.eyebrow}</p><h1 class="my-7 text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">{text.title}</h1><p class="max-w-lg text-base leading-8 text-slate-600">{text.description}</p><div class="mt-10 rounded-lg bg-[#e3f1ed] p-7"><h2 class="text-xl font-bold">{labels.intro}</h2><p class="mt-3 text-sm leading-7 text-slate-600">{labels.note}</p></div></div>
-    <div><h2 class="mb-5 text-2xl font-bold tracking-tight">{text.channelsTitle}</h2><div class="grid gap-3">{channels.map((channel) => channel && <a href={channel.href} target={channel.external ? "_blank" : undefined} rel={channel.external ? "noopener noreferrer" : undefined} class="group flex items-center gap-4 rounded-lg border border-teal-900/10 bg-white p-5 transition-colors hover:border-teal-600/40"><span class="grid size-12 shrink-0 place-items-center rounded-lg bg-teal-50 text-teal-700"><channel.Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span><span class="min-w-0 flex-1"><span class="block font-bold">{channel.title}</span><span class="mt-1 block break-all text-sm text-slate-600">{channel.detail}</span></span><ArrowRight size={18} className="shrink-0 text-teal-700" aria-hidden="true" /></a>)}</div><p class="mt-8 text-sm text-slate-600">{labels.other} <a class="font-bold text-teal-700 hover:text-teal-900" href={pathFor(lang, code, "projects")}>{text.projectsAction} →</a></p></div>
+  <ScrollReveal client:load />
+  <section class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] gap-12 py-16 md:w-[calc(100%-5rem)] md:grid-cols-[0.95fr_1fr] md:gap-16 md:py-24">
+    <div class="contact-intro min-w-0">
+      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700"><span class="size-2 rounded-full bg-teal-600"></span>{text.eyebrow}</p>
+      <h1 class="my-7 text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">{text.title}</h1>
+      <p class="max-w-lg text-base leading-8 text-slate-600">{text.description}</p>
+      <div class="relative mt-10 overflow-hidden rounded-xl bg-gradient-to-br from-[#edf8f6] via-[#e3f2ef] to-[#d5e9ed] p-7 md:p-8">
+        <Particles />
+        <div class="relative"><span class="mb-5 grid size-12 place-items-center rounded-xl border border-white/80 bg-white/75 text-teal-700 shadow-sm" aria-hidden="true"><MessageCircle size={23} strokeWidth={1.7} /></span><h2 class="text-xl font-bold text-[#102b3a]">{text.intro}</h2><p class="mt-3 max-w-md text-sm leading-7 text-slate-700">{text.note}</p></div>
+      </div>
+    </div>
+    <div>
+      <div data-reveal><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{text.eyebrow}</p><h2 class="mt-4 text-3xl font-bold tracking-tight text-[#102b3a] md:text-4xl">{text.channelsTitle}</h2></div>
+      <div class="mt-7 grid gap-3">{channels.map((channel, i) => channel && <a data-reveal style={`--reveal-delay: ${i * 90}ms`} href={channel.href} target={channel.external ? "_blank" : undefined} rel={channel.external ? "noopener noreferrer" : undefined} class="contact-channel group flex items-center gap-4 rounded-xl border border-teal-900/10 bg-white p-5 shadow-[0_8px_28px_rgba(16,59,64,0.04)] hover:border-teal-600/40"><span class="contact-icon grid size-12 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700"><channel.Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span><span class="min-w-0 flex-1"><span class="block font-bold text-[#102b3a]">{channel.title}</span><span class="mt-1 block break-words text-sm text-slate-600">{channel.detail}</span></span>{channel.external ? <ArrowUpRight size={18} className="shrink-0 text-teal-700" aria-hidden="true" /> : <ArrowRight size={18} className="shrink-0 text-teal-700" aria-hidden="true" />}</a>)}</div>
+      <p class="mt-8 text-sm text-slate-600">{text.other} <a class="inline-flex items-center gap-1 font-bold text-teal-700 hover:text-teal-900" href={pathFor(lang, code, "projects")}>{text.projectsAction}<ArrowUpRight size={15} aria-hidden="true" /></a></p>
+    </div>
   </section>
+  <section class="bg-[#f3f7f5] py-16 md:py-20"><div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]"><h2 data-reveal class="text-3xl font-bold tracking-tight text-[#102b3a] md:text-4xl">{text.preparationTitle}</h2><div class="mt-8 grid gap-4 md:grid-cols-3">{text.preparation.map((item, i) => { const Icon = preparationIcons[i]; return <article data-reveal style={`--reveal-delay: ${i * 110}ms`} class="contact-tip rounded-xl border border-teal-900/10 bg-white p-6"><div class="flex items-center justify-between"><span class="grid size-11 place-items-center rounded-lg bg-teal-50 text-teal-700" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span><span class="text-xs font-bold tracking-[0.14em] text-teal-700/60">{String(i + 1).padStart(2, "0")}</span></div><h3 class="mt-5 font-bold text-[#102b3a]">{item}</h3></article>; })}</div></div></section>
 </main>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .contact-intro { animation: contact-arrive 750ms cubic-bezier(.22, 1, .36, 1) both; }
+    .contact-channel, .contact-tip { transition-delay: var(--reveal-delay, 0ms); }
+    .contact-icon { transition: transform 300ms ease; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .contact-channel:hover .contact-icon { transform: translateY(-3px) rotate(-5deg); } }
+  @keyframes contact-arrive { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style>
