@@ -18,9 +18,9 @@ Crear una página interactiva que permita al visitante describir de forma sencil
 
 Estos tipos describen proyectos para clientes; la web de Lab BuildTech sigue siendo estática. Para aplicaciones a medida se propone solicitar una consulta personalizada, ya que la complejidad puede variar considerablemente.
 
-## Experiencia inicial: cuatro pasos
+## Experiencia inicial: pasos breves
 
-Mostrar una pregunta breve por bloque, con ejemplos y la opción «No lo sé todavía» donde corresponda. El visitante puede volver atrás sin perder sus respuestas. No se le piden datos personales para obtener la estimación.
+El recorrido implementado divide el tipo, tamaño, idiomas, actualización de contenido, funcionalidades, alojamiento y resultado en pasos breves; cada cambio vuelve al inicio del formulario. La aplicación a medida pasa directamente al resultado. Mostrar una pregunta breve por bloque, con ejemplos y la opción «No lo sé todavía» donde corresponda. El visitante puede volver atrás sin perder sus respuestas. No se le piden datos personales para obtener la estimación.
 
 ### 1. ¿Qué necesitas?
 
