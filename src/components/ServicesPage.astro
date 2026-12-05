@@ -1,31 +1,38 @@
 ---
-import { ArrowRight, Boxes, CloudCog, LayoutTemplate, PanelsTopLeft, ShoppingBag } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Boxes, ClipboardList, CloudCog, Code2, LayoutTemplate, MessageCircle, PanelsTopLeft, Rocket, ShoppingBag } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import Logo3d from "./Logo3D.astro";
+import Particles from "./Particles.astro";
 import { servicesContent } from "../data/services";
+import { homeContent } from "../data/home";
 import { pathFor } from "../lib/routes";
 import type { HomeLocale } from "../data/home";
 
 interface Props { lang: HomeLocale; code: string }
 const { lang, code } = Astro.props;
 const text = servicesContent[lang];
+const process = homeContent[lang].process;
 const icons = { websites: LayoutTemplate, catalogs: Boxes, ecommerce: ShoppingBag, applications: PanelsTopLeft, "hosting-support": CloudCog };
+const processIcons = [MessageCircle, ClipboardList, Code2, Rocket];
+const labels = lang === "es" ? { projects: "Ver proyectos", ask: "Consultar servicio", process: "CÓMO TRABAJAMOS" } : { projects: "View projects", ask: "Discuss this service", process: "HOW WE WORK" };
 ---
 <main>
   <ScrollReveal client:load />
   <section class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] items-center gap-10 py-16 md:w-[calc(100%-5rem)] md:grid-cols-2 md:gap-[8%] md:py-24">
-    <div class="min-w-0">
+    <div class="services-intro min-w-0">
       <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700"><span class="size-2 rounded-full bg-teal-600"></span>{text.eyebrow}</p>
       <h1 class="my-7 text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">{text.title}</h1>
       <p class="max-w-2xl text-base leading-8 text-slate-600">{text.description}</p>
-      <a class="mt-8 inline-flex items-center gap-3 rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800" href={pathFor(lang, code, "contact")}>{text.contactAction}<ArrowRight size={17} aria-hidden="true" /></a>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2"><a class="inline-flex items-center gap-3 rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800" href={pathFor(lang, code, "contact")}>{text.contactAction}<ArrowRight size={17} aria-hidden="true" /></a><a class="inline-flex items-center gap-2 py-4 text-sm font-bold text-slate-800 hover:text-teal-700" href={pathFor(lang, code, "projects")}>{labels.projects}<ArrowUpRight size={16} aria-hidden="true" /></a></div>
     </div>
     <div class="relative flex h-[310px] flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-[#edf8f6] via-[#e3f2ef] to-[#d5e9ed] p-7 text-teal-900 md:h-[460px]" aria-hidden="true">
+      <Particles />
       <div class="absolute left-1/2 top-1/2 size-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-700/20 md:size-[330px]"></div>
       <div class="absolute left-1/2 top-1/2 size-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal-700/15 md:size-[450px]"></div>
       <div class="relative z-10 text-[10px] font-bold tracking-widest">LAB BUILDTECH</div>
       <div class="absolute inset-0 grid place-items-center">
         <div class="absolute size-[150px] rounded-full bg-white/40 blur-2xl md:size-[220px]"></div>
-        <img class="relative z-10 w-[38%] max-w-[200px] drop-shadow-[0_16px_16px_rgba(15,73,92,0.18)]" src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" />
+        <Logo3d />
         <div class="absolute left-[14%] top-[25%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-sky-700 shadow-lg shadow-teal-900/5 md:size-12"><LayoutTemplate size={21} strokeWidth={1.6} /></div>
         <div class="absolute right-[14%] top-[25%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-teal-700 shadow-lg shadow-teal-900/5 md:size-12"><ShoppingBag size={21} strokeWidth={1.6} /></div>
         <div class="absolute bottom-[20%] left-[19%] grid size-10 place-items-center rounded-xl border border-white/80 bg-white/75 text-teal-700 shadow-lg shadow-teal-900/5 md:size-12"><PanelsTopLeft size={21} strokeWidth={1.6} /></div>
@@ -35,19 +42,47 @@ const icons = { websites: LayoutTemplate, catalogs: Boxes, ecommerce: ShoppingBa
     </div>
   </section>
 
-  <section data-reveal class="bg-[#f4f8f6] py-16 md:py-24">
+  <section class="bg-[#f4f8f6] py-16 md:py-24">
     <div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
-      <div class="mb-10 max-w-2xl"><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{text.servicesEyebrow}</p><h2 class="mt-4 text-3xl font-bold tracking-tight text-[#102b3a] md:text-4xl">{text.servicesTitle}</h2><p class="mt-4 leading-7 text-slate-600">{text.servicesDescription}</p></div>
+      <div data-reveal class="mb-10 max-w-2xl"><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{text.servicesEyebrow}</p><h2 class="mt-4 text-3xl font-bold tracking-tight text-[#102b3a] md:text-4xl">{text.servicesTitle}</h2><p class="mt-4 leading-7 text-slate-600">{text.servicesDescription}</p></div>
       <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {text.items.map((item) => {
+        {text.items.map((item, i) => {
           const Icon = icons[item.id as keyof typeof icons];
-          return <article class="flex h-full flex-col rounded-lg border border-teal-900/10 bg-white p-7 transition-colors hover:border-teal-600/40 md:p-8"><div class="grid size-12 place-items-center rounded-lg bg-teal-50 text-teal-700"><Icon size={24} strokeWidth={1.7} aria-hidden="true" /></div><h3 class="mt-7 text-xl font-bold tracking-tight text-[#102b3a]">{item.title}</h3><p class="mt-3 text-sm leading-7 text-slate-600">{item.description}</p></article>;
+          return <article data-reveal style={`--reveal-delay: ${(i % 3) * 110}ms`} class="service-card group flex h-full flex-col rounded-xl border border-teal-900/10 bg-white p-7 shadow-[0_8px_28px_rgba(16,59,64,0.04)] transition-colors hover:border-teal-600/40 md:p-8">
+            <div class="flex items-start justify-between"><div class="service-scene" aria-hidden="true"><div class="service-stack"><span class="service-layer service-layer--back"></span><span class="service-layer service-layer--middle"></span><span class="service-layer service-layer--front"><Icon size={24} strokeWidth={1.7} /></span></div></div><span class="text-xs font-bold tracking-[0.14em] text-teal-700/60">{String(i + 1).padStart(2, "0")}</span></div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-[#102b3a]">{item.title}</h3><p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{item.description}</p><a class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-bold text-teal-700 hover:text-teal-900" href={pathFor(lang, code, "contact")} aria-label={`${labels.ask}: ${item.title}`}>{labels.ask}<ArrowRight size={16} aria-hidden="true" /></a>
+          </article>;
         })}
       </div>
     </div>
   </section>
 
+  <section class="bg-white py-16 md:py-24"><div class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] gap-10 md:w-[calc(100%-5rem)] md:grid-cols-[0.85fr_1fr] md:gap-[10%]">
+    <div data-reveal><p class="text-xs font-bold tracking-[0.16em] text-teal-700">{labels.process}</p><h2 class="mt-4 text-4xl font-bold tracking-tight text-[#102b3a] md:text-5xl">{process.title}</h2><p class="mt-6 max-w-md text-base leading-7 text-slate-600">{process.description}</p></div>
+    <div class="grid gap-3">{process.steps.map((step, i) => { const Icon = processIcons[i]; return <article data-reveal class="flex items-start gap-4 rounded-xl border border-teal-900/10 bg-[#f8fbfa] p-5 md:p-6"><span class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#e1f1ed] text-teal-700" aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span><div><p class="text-xs font-bold tracking-[0.12em] text-teal-700">{String(i + 1).padStart(2, "0")}</p><h3 class="mt-1 text-lg font-bold text-[#102b3a]">{step.title}</h3><p class="mt-2 text-sm leading-6 text-slate-600">{step.description}</p></div></article>; })}</div>
+  </div></section>
+
   <section data-reveal class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] py-16 md:w-[calc(100%-5rem)] md:py-24">
     <div class="grid gap-8 rounded-lg bg-[#103b40] px-7 py-10 text-white md:grid-cols-[1fr_auto] md:items-center md:px-14 md:py-14"><div><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">{text.contactEyebrow}</p><h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">{text.contactTitle}</h2><p class="mt-4 max-w-xl leading-7 text-teal-100">{text.contactDescription}</p></div><a class="inline-flex w-fit items-center gap-3 rounded bg-white px-6 py-4 text-sm font-bold text-teal-950 transition-colors hover:bg-teal-50" href={pathFor(lang, code, "contact")}>{text.contactAction}<ArrowRight size={17} aria-hidden="true" /></a></div>
   </section>
 </main>
+
+<style>
+  .service-scene { width: 84px; height: 84px; display: grid; place-items: center; perspective: 450px; }
+  .service-stack { position: relative; width: 58px; height: 58px; transform-style: preserve-3d; transform: rotateX(18deg) rotateY(-20deg) rotateZ(-3deg); }
+  .service-layer { position: absolute; inset: 0; display: grid; place-items: center; border: 1px solid rgb(13 148 136 / 18%); border-radius: 12px; transition: transform 420ms cubic-bezier(.22, 1, .36, 1), box-shadow 420ms ease; }
+  .service-layer--back { background: #b8dcd7; transform: translate3d(6px, 6px, -15px); }
+  .service-layer--middle { background: #d5ebe7; transform: translate3d(3px, 3px, -6px); }
+  .service-layer--front { color: #0f766e; background: #f0faf7; box-shadow: 0 8px 15px rgb(15 73 70 / 10%); transform: translateZ(4px); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .service-card:hover .service-layer--back { transform: translate3d(13px, 13px, -24px); }
+    .service-card:hover .service-layer--middle { transform: translate3d(5px, 5px, -2px); }
+    .service-card:hover .service-layer--front { transform: translate3d(-5px, -7px, 22px); box-shadow: 0 16px 25px rgb(15 73 70 / 16%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .services-intro { animation: services-arrive 750ms cubic-bezier(.22, 1, .36, 1) both; }
+    .service-card { transition-delay: var(--reveal-delay, 0ms); }
+  }
+  @media (prefers-reduced-motion: reduce) { .service-layer { transition: none; } }
+  @keyframes services-arrive { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+</style>
