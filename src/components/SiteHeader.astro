@@ -1,0 +1,32 @@
+---
+import LanguageSelector from "./LanguageSelector";
+import { navItems } from "../data/navbar-items";
+import { locales, pathFor } from "../lib/routes";
+import type { HomeLocale } from "../data/home";
+
+interface Props {
+  lang: HomeLocale;
+  code: string;
+  page: string;
+}
+const { lang, code, page } = Astro.props;
+---
+<header class="site-header" data-site-header>
+  <div class="wrap header-inner">
+    <a class="brand" href={pathFor(lang, code)}><img src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" /><span>Lab<span>Build</span>Tech<small>WEB DEVELOPMENT STUDIO</small></span></a>
+    <nav class="desktop-nav" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
+      {navItems.map((item) => <a href={pathFor(lang, code, item.path)} aria-current={page === item.path ? "page" : undefined}>{item.label[lang]}</a>)}
+    </nav>
+    <div class="header-actions"><LanguageSelector lang={lang} links={locales.map((locale) => ({ locale, href: pathFor(locale, code, page), label: locale === "es" ? "Español" : "English" }))} /><a class="header-cta" href={pathFor(lang, code, "contact")}>{lang === "es" ? "Hablemos" : "Let's talk"}</a></div>
+    <details class="mobile-menu"><summary aria-label={lang === "es" ? "Abrir menú" : "Open menu"}><span></span><span></span></summary><nav aria-label={lang === "es" ? "Navegación móvil" : "Mobile navigation"}>{navItems.map((item) => <a href={pathFor(lang, code, item.path)} aria-current={page === item.path ? "page" : undefined}>{item.label[lang]}</a>)}</nav></details>
+  </div>
+</header>
+
+<script>
+  function updateHeaderShadow() {
+    document.querySelector<HTMLElement>("[data-site-header]")?.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", updateHeaderShadow, { passive: true });
+  document.addEventListener("astro:page-load", updateHeaderShadow);
+  updateHeaderShadow();
+</script>

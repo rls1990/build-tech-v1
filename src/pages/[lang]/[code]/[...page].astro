@@ -5,10 +5,9 @@ import ServicesPage from "../../../components/ServicesPage.astro";
 import ProjectsPage from "../../../components/ProjectsPage.astro";
 import ContactPage from "../../../components/ContactPage.astro";
 import CalculatorPage from "../../../components/CalculatorPage.astro";
-import LanguageSelector from "../../../components/LanguageSelector";
+import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
-import { locales, pagePaths, pathFor, validateUsers } from "../../../lib/routes";
-import { navItems } from "../../../data/navbar-items";
+import { locales, pagePaths, validateUsers } from "../../../lib/routes";
 import { homeContent } from "../../../data/home";
 import { servicesContent } from "../../../data/services";
 import { projectsContent } from "../../../data/projects";
@@ -25,14 +24,7 @@ const { lang, code, page, contact } = Astro.props;
 const content = page === "services" ? servicesContent[lang] : page === "projects" ? projectsContent[lang] : page === "calculator" ? calculatorContent[lang] : page === "contact" ? contactContent[lang] : homeContent[lang].hero;
 ---
 <BaseLayout title={`${content.title} | Lab BuildTech`} lang={lang}>
-  <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href={pathFor(lang, code)}><img src={`${import.meta.env.BASE_URL}global/logo.png`} alt="" /><span>Lab<span>Build</span>Tech<small>WEB DEVELOPMENT STUDIO</small></span></a>
-    <nav class="desktop-nav" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
-      {navItems.map((item) => <a href={pathFor(lang, code, item.path)} aria-current={page === item.path ? "page" : undefined}>{item.label[lang]}</a>)}
-    </nav>
-    <div class="header-actions"><LanguageSelector lang={lang} links={locales.map((locale) => ({ locale, href: pathFor(locale, code, page), label: locale === "es" ? "Español" : "English" }))} /><a class="header-cta" href={pathFor(lang, code, "contact")}>{lang === "es" ? "Hablemos" : "Let's talk"}</a></div>
-    <details class="mobile-menu"><summary aria-label={lang === "es" ? "Abrir menú" : "Open menu"}><span></span><span></span></summary><nav aria-label={lang === "es" ? "Navegación móvil" : "Mobile navigation"}>{navItems.map((item) => <a href={pathFor(lang, code, item.path)} aria-current={page === item.path ? "page" : undefined}>{item.label[lang]}</a>)}</nav></details>
-  </div></header>
+  <SiteHeader lang={lang} code={code} page={page} />
   {page === "" ? <HomePage lang={lang} code={code} /> : page === "services" ? <ServicesPage lang={lang} code={code} /> : page === "projects" ? <ProjectsPage lang={lang} code={code} /> : page === "calculator" ? <CalculatorPage lang={lang} code={code} contact={contact} /> : <ContactPage lang={lang} code={code} contact={contact} />}
   <SiteFooter lang={lang} code={code} contact={contact} />
 </BaseLayout>
