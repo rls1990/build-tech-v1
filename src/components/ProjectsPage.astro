@@ -1,6 +1,7 @@
 ---
-import { ArrowUpRight, Code2, ArrowRight } from "lucide-react";
+import { ArrowUpRight, Code2, ArrowRight, Layers3 } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import Particles from "./Particles.astro";
 import { projectsContent, projects_data } from "../data/projects";
 import { pathFor } from "../lib/routes";
 import type { HomeLocale } from "../data/home";
@@ -8,18 +9,50 @@ interface Props { lang: HomeLocale; code: string }
 const { lang, code } = Astro.props;
 const text = projectsContent[lang];
 const projects = projects_data[lang].projects;
-const labels = lang === "es" ? { eyebrow: "Nuestro trabajo", selected: "Proyectos", intro: "Soluciones creadas para necesidades reales.", demo: "Visitar proyecto", code: "Ver código", cta: "¿Tienes una idea en mente?", ctaText: "Hablemos de cómo podemos ayudarte a hacerla realidad." } : { eyebrow: "Our work", selected: "Projects", intro: "Solutions created for real needs.", demo: "Visit project", code: "View code", cta: "Have an idea in mind?", ctaText: "Let's talk about how we can help bring it to life." };
 ---
 <main>
   <ScrollReveal client:load />
-  <section class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] py-16 md:w-[calc(100%-5rem)] md:py-24">
-    <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{labels.eyebrow}</p>
-    <h1 class="my-7 max-w-4xl text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">{text.title}</h1>
-    <p class="max-w-2xl text-base leading-8 text-slate-600">{text.description}</p>
+  <section class="mx-auto grid w-[calc(100%-2.5rem)] max-w-[1200px] items-center gap-10 py-16 md:w-[calc(100%-5rem)] md:grid-cols-2 md:gap-[8%] md:py-24">
+    <div class="projects-intro min-w-0">
+      <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700"><span class="size-2 rounded-full bg-teal-600"></span>{text.eyebrow}</p>
+      <h1 class="my-7 text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl lg:text-7xl">{text.title}</h1>
+      <p class="max-w-2xl text-base leading-8 text-slate-600">{text.description}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2"><a class="inline-flex items-center gap-3 rounded bg-teal-700 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-teal-800" href="#proyectos">{text.explore}<ArrowRight size={17} aria-hidden="true" /></a><a class="inline-flex items-center py-4 text-sm font-bold text-slate-800 hover:text-teal-700" href={pathFor(lang, code, "contact")}>{text.contactAction}</a></div>
+    </div>
+    <div class="relative flex h-[310px] flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-[#edf8f6] via-[#e3f2ef] to-[#d5e9ed] p-7 text-teal-900 md:h-[460px]" aria-hidden="true">
+      <Particles />
+      <div class="absolute left-1/2 top-1/2 size-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-700/20 md:size-[330px]"></div>
+      <div class="relative z-10 flex items-center justify-between text-[10px] font-bold tracking-widest"><span>LAB BUILDTECH</span><Layers3 size={18} strokeWidth={1.6} /></div>
+      <div class="project-hero absolute inset-0 grid place-items-center">
+        {projects.slice(0, 2).map((project, i) => <div class:list={["project-hero__window", i === 0 ? "project-hero__window--main" : "project-hero__window--secondary"]}><div class="flex h-6 items-center gap-1.5 bg-white px-3"><span class="size-1.5 rounded-full bg-teal-500/50"></span><span class="size-1.5 rounded-full bg-teal-500/30"></span><span class="size-1.5 rounded-full bg-teal-500/20"></span></div><img class="h-[calc(100%-1.5rem)] w-full object-cover object-top" src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, "")}`} alt="" /></div>)}
+      </div>
+      <div class="relative z-10 text-[10px] font-bold uppercase tracking-wider">{text.selected}</div>
+    </div>
   </section>
-  <section data-reveal class="bg-[#f3f7f5] py-16 md:py-24"><div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
-    <div class="mb-10"><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{labels.selected}</p><h2 class="mt-4 text-3xl font-bold tracking-tight md:text-4xl">{labels.intro}</h2></div>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{projects.map((project) => <article class="flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-teal-900/10 bg-white"><img class="aspect-[1.45] w-full object-cover object-top" src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, "")}`} alt="" loading="lazy" /><div class="flex flex-1 flex-col p-6"><h3 class="text-xl font-bold tracking-tight">{project.title}</h3><p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{project.resumen}</p><div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-teal-700">{project.urlDemo && <a class="inline-flex items-center gap-1.5 hover:text-teal-900" href={project.urlDemo} target="_blank" rel="noopener noreferrer">{labels.demo}<ArrowUpRight size={16} aria-hidden="true" /></a>}{project.urlGithub && <a class="inline-flex items-center gap-1.5 hover:text-teal-900" href={project.urlGithub} target="_blank" rel="noopener noreferrer"><Code2 size={16} aria-hidden="true" />{labels.code}</a>}</div></div></article>)}</div>
+
+  <section id="proyectos" class="bg-[#f3f7f5] py-16 md:py-24"><div class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] md:w-[calc(100%-5rem)]">
+    <div data-reveal class="mb-10 max-w-2xl"><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{text.selected}</p><h2 class="mt-4 text-3xl font-bold tracking-tight text-[#102b3a] md:text-4xl">{text.intro}</h2></div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{projects.map((project, i) => <article data-reveal style={`--reveal-delay: ${(i % 3) * 110}ms`} class="project-card flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-teal-900/10 bg-white shadow-[0_8px_28px_rgba(16,59,64,0.05)]">
+      <div class="project-image relative aspect-[1.45] overflow-hidden bg-teal-50"><img class="h-full w-full object-cover object-top" src={`${import.meta.env.BASE_URL}${project.image.replace(/^\//, "")}`} alt="" loading="lazy" /><span class="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold tracking-wide text-teal-900 shadow-sm" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span></div>
+      <div class="flex flex-1 flex-col p-6"><p class="text-xs font-bold uppercase tracking-[0.12em] text-teal-700">{project.tecnologies.slice(0, 2).join(" / ")}</p><h3 class="mt-3 text-xl font-bold tracking-tight text-[#102b3a]">{project.title}</h3><p class="mt-3 flex-1 text-sm leading-7 text-slate-600">{project.resumen}</p><div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-teal-700">{project.urlDemo && <a class="inline-flex items-center gap-1.5 hover:text-teal-900" href={project.urlDemo} target="_blank" rel="noopener noreferrer" aria-label={`${text.demo}: ${project.title}`}>{text.demo}<ArrowUpRight size={16} aria-hidden="true" /></a>}{project.urlGithub && <a class="inline-flex items-center gap-1.5 hover:text-teal-900" href={project.urlGithub} target="_blank" rel="noopener noreferrer" aria-label={`${text.code}: ${project.title}`}><Code2 size={16} aria-hidden="true" />{text.code}</a>}</div></div>
+    </article>)}</div>
   </div></section>
-  <section data-reveal class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] py-16 md:w-[calc(100%-5rem)] md:py-24"><div class="flex flex-col items-start justify-between gap-6 rounded-lg bg-[#103b40] p-8 text-white md:flex-row md:items-center md:p-12"><div><h2 class="text-3xl font-bold tracking-tight">{labels.cta}</h2><p class="mt-3 leading-7 text-teal-100">{labels.ctaText}</p></div><a class="inline-flex items-center gap-3 rounded bg-white px-6 py-4 text-sm font-bold text-teal-950 hover:bg-teal-50" href={pathFor(lang, code, "contact")}>{text.contactAction}<ArrowRight size={17} aria-hidden="true" /></a></div></section>
+  <section data-reveal class="mx-auto w-[calc(100%-2.5rem)] max-w-[1200px] py-16 md:w-[calc(100%-5rem)] md:py-24"><div class="flex flex-col items-start justify-between gap-6 rounded-lg bg-[#103b40] p-8 text-white md:flex-row md:items-center md:p-12"><div><p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">{text.eyebrow}</p><h2 class="mt-4 text-3xl font-bold tracking-tight">{text.cta}</h2><p class="mt-3 leading-7 text-teal-100">{text.ctaText}</p></div><a class="inline-flex items-center gap-3 rounded bg-white px-6 py-4 text-sm font-bold text-teal-950 transition-colors hover:bg-teal-50" href={pathFor(lang, code, "contact")}>{text.contactAction}<ArrowRight size={17} aria-hidden="true" /></a></div></section>
 </main>
+
+<style>
+  .project-hero { perspective: 800px; }
+  .project-hero__window { position: absolute; overflow: hidden; border: 1px solid rgb(255 255 255 / 90%); border-radius: 9px; background: white; box-shadow: 0 18px 35px rgb(16 59 64 / 18%); }
+  .project-hero__window--main { z-index: 2; width: 56%; height: 49%; transform: translate(-15%, -8%) rotateY(12deg) rotate(-3deg); }
+  .project-hero__window--secondary { width: 43%; height: 37%; transform: translate(51%, 45%) rotateY(-12deg) rotate(5deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .projects-intro { animation: projects-arrive 750ms cubic-bezier(.22, 1, .36, 1) both; }
+    .project-card { transition-delay: var(--reveal-delay, 0ms); }
+    .project-hero__window { animation: projects-float 5s ease-in-out infinite alternate; }
+    .project-hero__window--secondary { animation-delay: -2s; }
+    .project-image img { transition: transform 450ms ease; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .project-card:hover .project-image img { transform: scale(1.05); } }
+  @keyframes projects-arrive { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes projects-float { from { translate: 0 0; } to { translate: 0 -9px; } }
+</style>

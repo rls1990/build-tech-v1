@@ -425,6 +425,6 @@ export const projects_data: ProjectDataTypeconst = {
 
 // Textos de la nueva vista; revisar y autorizar los proyectos heredados antes de mostrarlos.
 export const projectsContent = {
-  es: { title: "Proyectos que llevan ideas a la web", description: "Conoce algunos de los proyectos en los que hemos trabajado.", contactAction: "Cuéntanos tu proyecto" },
-  en: { title: "Projects that bring ideas to the web", description: "Explore some of the projects we have worked on.", contactAction: "Tell us about your project" },
+  es: { title: "Proyectos que llevan ideas a la web", description: "Conoce algunos de los proyectos en los que hemos trabajado.", contactAction: "Cuéntanos tu proyecto", eyebrow: "Nuestro trabajo", selected: "Proyectos", intro: "Soluciones creadas para necesidades reales.", explore: "Explorar proyectos", demo: "Visitar proyecto", code: "Ver código", cta: "¿Tienes una idea en mente?", ctaText: "Hablemos de cómo podemos ayudarte a hacerla realidad." },
+  en: { title: "Projects that bring ideas to the web", description: "Explore some of the projects we have worked on.", contactAction: "Tell us about your project", eyebrow: "Our work", selected: "Projects", intro: "Solutions created for real needs.", explore: "Explore projects", demo: "Visit project", code: "View code", cta: "Have an idea in mind?", ctaText: "Let’s talk about how we can help bring it to life." },
 } as const;
