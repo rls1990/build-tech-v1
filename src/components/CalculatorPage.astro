@@ -1,5 +1,7 @@
 ---
+import { Calculator, PanelsTopLeft, Sparkles } from "lucide-react";
 import ProjectCalculator from "./ProjectCalculator";
+import Particles from "./Particles.astro";
 import { calculatorContent, calculatorUI } from "../data/calculator";
 import { pathFor } from "../lib/routes";
 import type { HomeLocale } from "../data/home";
@@ -11,9 +13,21 @@ const contactHref = pathFor(lang, code, "contact");
 ---
 <main>
   <section class="mx-auto w-[calc(100%-2.5rem)] max-w-[1000px] py-16 md:w-[calc(100%-5rem)] md:py-24">
-    <p class="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">{ui.eyebrow}</p>
-    <h1 class="my-7 max-w-3xl text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl">{text.title}</h1>
-    <p class="max-w-2xl text-base leading-8 text-slate-600">{ui.notice}</p>
-    <div class="mt-10"><ProjectCalculator lang={lang} contact={contact} contactHref={contactHref} client:load /><noscript><p class="rounded-lg bg-teal-50 p-6 leading-7 text-slate-700">{ui.noJs} <a class="font-bold text-teal-700 underline" href={contactHref}>{ui.contact}</a></p></noscript></div>
+    <div class="grid items-center gap-8 md:grid-cols-[1fr_0.65fr] md:gap-12">
+      <div class="calculator-intro"><p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-700"><span class="size-2 rounded-full bg-teal-600"></span>{ui.eyebrow}</p><h1 class="my-7 max-w-3xl text-5xl font-bold leading-[1.06] tracking-[-0.06em] text-[#102b3a] md:text-6xl">{text.title}</h1><p class="max-w-2xl text-base leading-8 text-slate-600">{ui.notice}</p></div>
+      <div class="relative grid h-[220px] place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-[#edf8f6] via-[#e3f2ef] to-[#d5e9ed] md:h-[280px]" aria-hidden="true"><Particles /><div class="absolute size-[185px] rounded-full border border-teal-700/15 md:size-[230px]"></div><div class="calculator-illustration relative grid size-24 place-items-center rounded-2xl border border-white/90 bg-white/80 text-teal-700 shadow-[0_18px_35px_rgba(16,59,64,0.12)]"><Calculator size={44} strokeWidth={1.4} /></div><div class="absolute right-[16%] top-[20%] grid size-10 place-items-center rounded-xl bg-white/80 text-sky-700 shadow-sm"><Sparkles size={19} /></div><div class="absolute bottom-[19%] left-[15%] grid size-10 place-items-center rounded-xl bg-white/80 text-teal-700 shadow-sm"><PanelsTopLeft size={19} /></div></div>
+    </div>
+    <div class="mt-12"><ProjectCalculator lang={lang} contact={contact} contactHref={contactHref} client:load /><noscript><p class="rounded-lg bg-teal-50 p-6 leading-7 text-slate-700">{ui.noJs} <a class="font-bold text-teal-700 underline" href={contactHref}>{ui.contact}</a></p></noscript></div>
   </section>
 </main>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .calculator-intro { animation: calculator-enter 700ms cubic-bezier(.22, 1, .36, 1) both; }
+    .calculator-illustration { animation: calculator-float 4s ease-in-out infinite; }
+    :global(.calculator-step) { animation: calculator-enter 350ms ease-out both; }
+    :global(.calculator-option) { transition: border-color 250ms ease, background-color 250ms ease, transform 250ms ease, box-shadow 250ms ease; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { :global(.calculator-option:hover) { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(16 59 64 / 8%); } }
+  @keyframes calculator-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes calculator-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+</style>

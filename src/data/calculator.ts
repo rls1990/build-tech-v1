@@ -46,7 +46,7 @@ export const calculatorContent = {
 // La calculadora recoge necesidades; los precios se añadirán cuando estén aprobados.
 export const calculatorUI = {
   es: {
-    eyebrow: "Planifica tu proyecto", notice: "Los precios orientativos están pendientes de definir. Por ahora puedes contarnos tu idea y solicitar una propuesta personalizada.",
+    eyebrow: "Planifica tu proyecto", notice: "Cuéntanos qué necesitas para consultar una estimación orientativa cuando esté disponible o solicitar una propuesta personalizada.", estimateTitle: "Estimación orientativa", estimateDevelopment: "Desarrollo inicial", emailEstimate: "Estimación orientativa del desarrollo inicial",
     step: "Paso", of: "de", next: "Continuar", back: "Volver", result: "Ver resumen", restart: "Empezar de nuevo", choose: "Elige una opción para continuar.",
     size: "¿Qué tamaño tendrá?", sections: ["Hasta 5 secciones o páginas", "Necesito más", "No lo sé todavía"], products: ["Hasta 20 productos", "Más de 20 productos", "No lo sé todavía"],
     languages: "¿En cuántos idiomas?", languageOptions: ["Un idioma", "Dos idiomas", "Tres o más", "No lo sé todavía"], translation: "¿Quién aportará las traducciones?", translationOptions: ["Yo aporto los textos", "Necesito ayuda", "No lo sé todavía"],
@@ -55,7 +55,7 @@ export const calculatorUI = {
     summary: "Resumen de tu proyecto", noFeatures: "Ninguna seleccionada", quote: "Presupuesto personalizado", development: "Desarrollo inicial: por consultar", recurring: "Alojamiento, soporte y costes de terceros: por consultar", sendEmail: "Consultar por correo", sendWhatsapp: "Consultar por WhatsApp", contact: "Ver canales de contacto", copy: "Copiar resumen", copied: "Resumen copiado", copyFailed: "No se pudo copiar. Selecciona el texto del resumen para copiarlo.", noJs: "Para completar el cuestionario, activa JavaScript. También puedes contactarnos directamente.",
   },
   en: {
-    eyebrow: "Plan your project", notice: "Indicative prices are still being defined. For now, tell us about your idea and request a tailored proposal.",
+    eyebrow: "Plan your project", notice: "Tell us what you need to get an indicative estimate when available or request a tailored proposal.", estimateTitle: "Indicative estimate", estimateDevelopment: "Initial development", emailEstimate: "Indicative estimate for initial development",
     step: "Step", of: "of", next: "Continue", back: "Back", result: "View summary", restart: "Start over", choose: "Choose an option to continue.",
     size: "How large will it be?", sections: ["Up to 5 sections or pages", "I need more", "I don't know yet"], products: ["Up to 20 products", "More than 20 products", "I don't know yet"],
     languages: "How many languages?", languageOptions: ["One language", "Two languages", "Three or more", "I don't know yet"], translation: "Who will provide the translations?", translationOptions: ["I'll provide the text", "I need help", "I don't know yet"],
@@ -64,3 +64,27 @@ export const calculatorUI = {
     summary: "Your project summary", noFeatures: "None selected", quote: "Tailored proposal", development: "Initial development: price on request", recurring: "Hosting, support, and third-party costs: price on request", sendEmail: "Ask by email", sendWhatsapp: "Ask on WhatsApp", contact: "View contact options", copy: "Copy summary", copied: "Summary copied", copyFailed: "Could not copy. Select the summary text to copy it.", noJs: "Enable JavaScript to complete the questionnaire. You can also contact us directly.",
   },
 } as const;
+
+/** Precios en USD para el desarrollo inicial. Un número representa un precio fijo. */
+export type Price = number | { min: number; max: number };
+export type PricedProject = "landing" | "corporate" | "catalog" | "ecommerce";
+export type PricedFeature = "form" | "appointments" | "onlinePayments" | "delivery";
+export interface ProjectPricing {
+  /** Incluye el tamaño básico, un idioma y contenido actualizado por Lab BuildTech. */
+  base?: Price;
+  /** Suplemento para la opción «necesito más» o «más de 20 productos». */
+  largerSize?: Price;
+  /** Suplemento para idiomas adicionales; no incluye traducción. */
+  twoLanguages?: Price;
+  threeOrMoreLanguages?: Price;
+  /** Suplemento para que el cliente pueda actualizar el contenido. */
+  selfManagedContent?: Price;
+  /** Usa 0 explícitamente para indicar que una función está incluida. */
+  features?: Partial<Record<PricedFeature, Price>>;
+}
+
+// Agrega solo tarifas aprobadas. Si falta una tarifa necesaria se solicita consulta.
+// Ejemplo: landing: { base: { min: 300, max: 500 }, features: { form: 0 } }
+// Los valores de este ejemplo son ilustrativos y no se aplican mientras esté comentado.
+export const calculatorPricing: Partial<Record<PricedProject, ProjectPricing>> = {
+};

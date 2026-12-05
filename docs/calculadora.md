@@ -6,7 +6,7 @@ Crear una página interactiva que permita al visitante describir de forma sencil
 
 ## Estado actual
 
-`src/data/calculator.ts` contiene textos en español e inglés y tipos de proyecto. La página incluye un cuestionario interactivo y un resumen para solicitar una propuesta al promotor; ofrece contacto sin JavaScript. Todavía no hay precios aprobados ni lógica de cálculo de importes, por lo que siempre se ofrece una consulta personalizada.
+`src/data/calculator.ts` contiene textos, tipos de proyecto y una configuración opcional de precios en USD. El cuestionario calcula un importe orientativo solo si existe una tarifa base y todas las opciones seleccionadas tienen un precio definido. La configuración inicial está vacía: hasta que se añadan tarifas aprobadas, se ofrece una consulta personalizada. También existe una vía de contacto sin JavaScript.
 
 ## Tipos de proyecto
 
@@ -113,3 +113,25 @@ Las estimaciones se mostrarán en **dólares estadounidenses (USD)**. Los mercad
 - Revisión de traducciones y ubicación de la calculadora en la navegación.
 
 No se asignarán importes ni se prometerán funcionalidades hasta acordarlos.
+
+## Configuración de precios
+
+Editar `calculatorPricing` en `src/data/calculator.ts`. Cada proyecto admite un importe fijo, por ejemplo `base: 300`, o un rango, por ejemplo `base: { min: 300, max: 500 }`. Los importes son en USD; estos valores son solo ejemplos y no están activados.
+
+```ts
+export const calculatorPricing: Partial<Record<PricedProject, ProjectPricing>> = {
+  landing: {
+    base: { min: 300, max: 500 },
+    largerSize: 100,
+    twoLanguages: 80,
+    selfManagedContent: { min: 100, max: 150 },
+    features: { form: 0, appointments: 120 },
+  },
+};
+```
+
+- Las claves de proyecto son `landing`, `corporate`, `catalog` y `ecommerce`. Las aplicaciones a medida siempre requieren consulta.
+- La tarifa base incluye el tamaño básico, un idioma y actualizaciones por Lab BuildTech. Los suplementos son `largerSize`, `twoLanguages`, `threeOrMoreLanguages` y `selfManagedContent`. Configura `threeOrMoreLanguages` solo si la tarifa cubre la opción completa de tres o más idiomas, y `largerSize` si cubre la opción completa de mayor tamaño.
+- Las funciones son `form`, `appointments`, `onlinePayments` y `delivery`; las dos últimas solo se ofrecen para tiendas. Indicar `0` explícitamente significa que la función está incluida; dejarla sin definir obliga a consultar.
+- Para varios idiomas se calcula solo cuando el cliente aporta las traducciones. Las respuestas «no lo sé», necesidades sin precio, importes inválidos o combinaciones incompletas producen una consulta personalizada.
+- Los rangos mínimos y máximos se suman por separado. Alojamiento, soporte y costes de terceros se mantienen fuera del cálculo y figuran por consultar. Los precios son visibles públicamente y se actualizan al compilar y publicar de nuevo.

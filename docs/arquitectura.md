@@ -42,7 +42,7 @@ Los archivos TypeScript existentes son suficientes como punto de partida; evalua
 
 - `home.ts`, `services.ts`, `navbar-items.ts`: contienen textos de inicio, servicios y navegación en español e inglés; los iconos y la presentación se decidirán al construir las vistas.
 - `projects.ts`: usa rutas a las imágenes de `public/projects`, compatibles con Astro. Revisar enlaces y datos reales de proyectos.
-- `contacts.ts` y `calculator.ts`: contienen textos en español e inglés; la calculadora aún no tiene reglas de cálculo ni precios.
+- `contacts.ts` y `calculator.ts`: contienen textos en español e inglés; la calculadora admite precios opcionales en USD y solicita consulta cuando faltan tarifas.
 - `users-code.ts`: datos de promotores y canales; validar campos y privacidad antes de utilizarlos.
 - `public/`: imágenes de inicio, servicios, proyectos, contacto, calculadora y marca. Su presencia no implica que deban conservarse en el nuevo diseño.
 - El proyecto tiene Astro, React y Tailwind configurados. Preferir componentes Astro y añadir interactividad de React cuando sea necesaria.

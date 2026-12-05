@@ -67,7 +67,7 @@ Seguimiento de la primera versión. Las casillas marcadas representan trabajo ya
 - [x] Construir la página de Servicios.
 - [ ] Revisar y verificar el contenido y los enlaces de la página de Proyectos implementada.
 - [x] Construir la página de Contacto con los canales disponibles del promotor.
-- [ ] Completar las tarifas y reglas de cálculo; el cuestionario y la consulta al promotor ya están implementados.
+- [ ] Aprobar y configurar tarifas; ya están implementados el cuestionario, el cálculo opcional y la consulta al promotor.
 - [ ] Conectar todas las llamadas a la acción con el contexto correcto.
 - [ ] Incorporar imágenes optimizadas y textos alternativos pertinentes.
 
